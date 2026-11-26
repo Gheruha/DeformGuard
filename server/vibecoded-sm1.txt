@@ -1,0 +1,10 @@
+Landslide Monitor API - FastAPI skeleton (iteration 1)
+
+- Contract-only: all endpoints return empty, correctly shaped responses.
+- Routers: health, meta, velocity, timeseries, alerts, layers (prefix /api/v1).
+- Debug: /api/v1/_debug/echo.
+- Schemas: geo (BBox/Feature/FeatureCollection), meta, velocity, timeseries, alerts, layers.
+- deps.bbox_dep parses bbox=W,S,E,N, returns 400 "invalid bbox" on failure.
+- Services are stubs (TODO iteration 2).
+- No DB, auth, docker, async.
+- Run: uvicorn app.main:app --reload
