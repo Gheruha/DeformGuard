@@ -5,6 +5,10 @@ export type ArchiveObservation = { observed_on: string; displacement_mm: number 
 export type ArchiveSummary = {
   id: string; firstDate: string; lastDate: string; epochs: number;
   source: string; attribution: string; reference: string; frame: string;
+  provenance?: {
+    contentSha256: string; publishedAt: string; sourceSampleSha256: string;
+    sourceProduct: string; licence: string; processing: string; limitations: string[];
+  };
 };
 
 export const dateLabel = (value: string | number) => new Date(typeof value === "string" ? `${value}T00:00:00Z` : value)

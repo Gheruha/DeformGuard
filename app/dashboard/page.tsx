@@ -35,6 +35,16 @@ export default async function Dashboard() {
       source: value("catalogue_url", "https://catalogue.ceda.ac.uk/uuid/5c8a8297aed24118b23440f6742b860e/"),
       attribution: value("attribution", "Elliott et al. (2026), AHB dataset, NERC EDS CEDA"),
       reference: value("reference_area", "Not supplied"), frame: value("source_frame", "Not supplied"),
+      provenance: {
+        contentSha256: archive.dataset.content_sha256,
+        publishedAt: archive.dataset.published_at ?? "Not supplied",
+        sourceSampleSha256: value("source_sample_sha256", "Not supplied"),
+        sourceProduct: value("source_url", "Not supplied"),
+        licence: value("licence", "Not supplied"),
+        processing: value("processing", "Not supplied"),
+        limitations: typeof manifest === "object" && !Array.isArray(manifest) && Array.isArray(manifest.limitations)
+          ? manifest.limitations.filter((item): item is string => typeof item === "string") : [],
+      },
     };
   }
   return <>

@@ -12,8 +12,10 @@ The Next.js website and pilot catalog are live. A reviewed regional historical
 archive is now published in Supabase: nine native cells, 356 dates, and 3,204
 records. The live archive explorer connects native cell footprints to dated charts,
 exact-value tables, quality fields and source attribution. The archive does not
-support road-level rankings or safety assessments. See feature 006 for checks
-and the deployment record for the current hosted version.
+support road-level rankings or safety assessments. This branch adds historical
+cutoff selection and traceable CSV/printable
+briefing downloads; see [feature 007](docs/features/007-evidence-export.md) for
+checks and the deployment record for the current hosted version.
 
 ## Stack and repository
 
@@ -73,7 +75,7 @@ npm run check
 npm run build
 ```
 
-`check` runs linting, TypeScript checking, and the connection, download, release-integrity, observation-query and archive-display tests.
+`check` runs linting, TypeScript checking, and the connection, download, release-integrity, observation-query, archive-display and evidence-export tests.
 Route types are generated first so the check also works without a prior build.
 Copied generated files such as `.next/types/routes.d 2.ts` are excluded from
 TypeScript; canonical generated files and application code remain checked.
@@ -140,7 +142,8 @@ Webpack production build passes locally and on Vercel.
 
 The foundation is committed as `8039dcb` and the plan as `faa5abd`. Observation
 import is committed as `f7a69dd`. The archive explorer is on `feat/map-history`,
-based on that commit. See [CONTRIBUTING.md](CONTRIBUTING.md) for
+based on that commit. Evidence export work is on `feat/evidence-export`, based
+on the map/history deployment fix `da15e23`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 branch conventions, commit guidance, and the feature-documentation checklist.
 Implementation notes:
 
@@ -150,6 +153,7 @@ Implementation notes:
 - [004: Reproducible Umka data acquisition](docs/features/004-data-feasibility.md)
 - [005: Validated import and observation API](docs/features/005-observation-import.md)
 - [006: Native-cell map and displacement history](docs/features/006-map-history.md)
+- [007: Historical cutoffs and evidence exports](docs/features/007-evidence-export.md)
 - [Architecture and repository assessment](docs/architecture.md)
 - [Next milestones](docs/roadmap.md)
 - [Research: problem, sources, and scientific limits](docs/research/problem-and-data.md)

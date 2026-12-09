@@ -21,18 +21,19 @@ The map/history explorer connects those observations to their footprints,
 quality fields, exact dates and attribution. See features 004–006. The existing
 Python server remains an unused contract skeleton.
 
-## Next: evidence export and demo delivery
+## Next: demo delivery
 
 Completed branches: `feat/data-feasibility`, `feat/observation-import`, and
-`feat/map-history` (awaiting the team's commit).
+`feat/map-history`. Historical cutoff filtering and CSV/printable briefing
+exports are implemented on `feat/evidence-export` (awaiting commit and preview).
 
-1. **`feat/evidence-export`:** add a retrospective date selection and traceable
-   briefing/CSV export, subject to source terms.
-2. **`feat/inspection-baseline`, conditional:** add robust trends and explainable
+1. **`feat/inspection-baseline`, deferred:** add robust trends and explainable
    screening only if spatial support, temporal coverage, and calibration pass.
-3. **`chore/demo-release`:** verify the complete hosted flow, document limits,
+2. **`chore/demo-release`:** verify the complete hosted flow, document limits,
    prepare the short video, pitch content, SWOT/PESTEL, and business canvas.
 
+The regional archive does not pass the asset-attribution/calibration gate, so
+rankings remain deferred. Demo release preparation is the next active step.
 These remaining branches are planned, not completed features. Estimates, dependencies,
 commit messages, and acceptance tests are in the detailed plan.
 

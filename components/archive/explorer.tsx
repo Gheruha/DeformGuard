@@ -11,6 +11,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { HistoryTable } from "./history-table";
+import { CutoffControls, EvidenceActions } from "./evidence-controls";
+import { observationsThrough } from "@/lib/evidence-export";
 import { dateLabel, historySummary, readHistoryResponse, type ArchiveCell, type ArchiveObservation, type ArchiveSummary } from "@/lib/archive-view";
 
 const CellMap = dynamic(() => import("./cell-map"), { ssr: false, loading: () => <Skeleton className="h-[340px] rounded-none sm:h-[420px]" /> });
@@ -32,11 +34,13 @@ export function ArchiveExplorer({ dataset, cells }: { dataset: ArchiveSummary; c
   const [selectedId, setSelectedId] = useState(() => cells.find(c => c.cell_id === "r76c206")?.cell_id ?? cells[0].cell_id);
   const [history, setHistory] = useState<HistoryState>(null);
   const [attempt, setAttempt] = useState(0);
+  const [cutoff, setCutoff] = useState(dataset.lastDate);
   const selectCell = useCallback((id: string) => setSelectedId(id), []);
   const selected = cells.find(c => c.cell_id === selectedId)!;
   const index = cells.indexOf(selected);
   const current = history?.cellId === selectedId ? history : null;
-  const summary = current?.status === "ready" ? historySummary(current.rows) : null;
+  const visibleRows = current?.status === "ready" ? observationsThrough(current.rows, cutoff) : null;
+  const summary = visibleRows ? historySummary(visibleRows) : null;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -57,6 +61,7 @@ export function ArchiveExplorer({ dataset, cells }: { dataset: ArchiveSummary; c
   }, [dataset, selectedId, attempt]);
 
   return <TooltipProvider delayDuration={200}>
+    <CutoffControls dataset={dataset} cutoff={cutoff} onApply={setCutoff} />
     <div className="grid items-start gap-6 lg:grid-cols-[1.65fr_1fr]">
       <Card className="min-w-0 gap-0 overflow-hidden py-0 shadow-none">
         <CardHeader className="flex flex-row items-center justify-between border-b px-5 py-5 sm:px-6"><CardTitle className="flex items-center gap-2 text-base" role="heading" aria-level={2}><Layers3 aria-hidden="true" className="size-4 text-primary" />Native measurement cells</CardTitle><Badge variant="secondary">{cells.length} cells</Badge></CardHeader>
@@ -72,26 +77,27 @@ export function ArchiveExplorer({ dataset, cells }: { dataset: ArchiveSummary; c
         <CardHeader className="border-b px-5 py-5 sm:px-6"><p className="eyebrow text-primary">SELECTED LOCATION</p><div className="mt-1 flex items-center justify-between"><CardTitle role="heading" aria-level={2} className="text-2xl tracking-tight">{cellName(index)}</CardTitle><span className="rounded-xl bg-accent p-2.5 text-primary"><MapPin aria-hidden="true" className="size-5" /></span></div><p className="mt-1 text-sm text-muted-foreground">{((selected.south + selected.north) / 2).toFixed(4)}°N · {((selected.west + selected.east) / 2).toFixed(4)}°E</p></CardHeader>
         <CardContent className="space-y-6 p-5 sm:p-6">
           <div><label id="cell-select-label" className="mb-2 block text-sm font-medium">Measurement cell</label><Select value={selectedId} onValueChange={selectCell}><SelectTrigger aria-labelledby="cell-select-label" className="w-full"><SelectValue /></SelectTrigger><SelectContent>{cells.map((cell, i) => <SelectItem key={cell.cell_id} value={cell.cell_id}>{cellName(i)} · row {cell.source_row}, column {cell.source_col}</SelectItem>)}</SelectContent></Select></div>
-          <div className="grid grid-cols-2 gap-3 rounded-xl bg-muted/65 p-4" aria-live="polite"><div><p className="text-xs text-muted-foreground">Available values</p><p className="mt-2 text-2xl font-semibold tabular-nums">{summary?.valid ?? "—"}<span className="ml-1 text-sm font-normal text-muted-foreground">/ {dataset.epochs}</span></p></div><div className="border-l pl-4"><p className="text-xs text-muted-foreground">Missing values</p><p className="mt-2 text-2xl font-semibold tabular-nums">{summary?.missing ?? "—"}</p></div></div>
+          <div className="grid grid-cols-2 gap-3 rounded-xl bg-muted/65 p-4" aria-live="polite"><div><p className="text-xs text-muted-foreground">Available values</p><p className="mt-2 text-2xl font-semibold tabular-nums">{summary?.valid ?? "—"}<span className="ml-1 text-sm font-normal text-muted-foreground">/ {visibleRows?.length ?? "—"}</span></p></div><div className="border-l pl-4"><p className="text-xs text-muted-foreground">Missing values</p><p className="mt-2 text-2xl font-semibold tabular-nums">{summary?.missing ?? "—"}</p></div></div>
           <div className="space-y-3 text-sm"><div className="flex justify-between gap-3"><span className="text-muted-foreground">Provider mask</span><span className="flex items-center gap-1.5 font-medium"><Check aria-hidden="true" className="size-3.5 text-primary" />Eligible</span></div>
             <div className="flex justify-between gap-3"><span className="inline-flex items-center gap-1.5 text-muted-foreground">Mean coherence<Tooltip><TooltipTrigger asChild><button aria-label="About mean coherence"><CircleHelp aria-hidden="true" className="size-3.5" /></button></TooltipTrigger><TooltipContent className="max-w-64">Provider coherence, from 0 to 1. This describes signal consistency, not confidence that an asset is safe.</TooltipContent></Tooltip></span><span className="font-mono">{qualityValue(selected, "coh_avg", 3)}</span></div>
             <div className="flex justify-between gap-3"><span className="text-muted-foreground">Network gaps</span><span className="font-mono">{qualityValue(selected, "n_gap")}</span></div>
             <div className="flex justify-between gap-3"><span className="text-muted-foreground">Inversion residual RMS</span><span className="font-mono">{qualityValue(selected, "resid_rms", 2, " mm")}</span></div>
           </div>
-          <div className="border-t pt-4"><p className="text-sm font-medium">Eligibility is not a safety assessment.</p><p className="mt-2 text-xs leading-5 text-muted-foreground">These regional, provider-derived estimates retain processing noise and network assumptions. Inspection priorities remain unassessed.</p></div>
+          <div className="border-t pt-4"><p className="text-sm font-medium">Quality describes the full source archive.</p><p className="mt-2 text-xs leading-5 text-muted-foreground">Eligibility is not a safety assessment or a quality check at the selected cutoff. These provider-derived estimates retain processing noise and network assumptions.</p></div>
         </CardContent>
       </Card>
     </div>
 
     <Card className="mt-6 min-w-0 gap-0 overflow-hidden py-0 shadow-none" aria-busy={!current}>
-      <CardHeader className="border-b px-5 py-5 sm:px-6"><div className="flex flex-wrap items-center justify-between gap-3"><div><CardTitle role="heading" aria-level={2} className="flex items-center gap-2 text-base"><ChartNoAxesCombined aria-hidden="true" className="size-4 text-primary" />Displacement history <span className="font-normal text-muted-foreground">· {cellName(index)}</span></CardTitle><p className="mt-2 text-sm text-muted-foreground">Cumulative line-of-sight displacement · millimetres</p></div><Badge variant="outline" className="font-normal">{dateLabel(dataset.firstDate)} — {dateLabel(dataset.lastDate)}</Badge></div></CardHeader>
+      <CardHeader className="border-b px-5 py-5 sm:px-6"><div className="flex flex-wrap items-center justify-between gap-3"><div><CardTitle role="heading" aria-level={2} className="flex items-center gap-2 text-base"><ChartNoAxesCombined aria-hidden="true" className="size-4 text-primary" />Displacement history <span className="font-normal text-muted-foreground">· {cellName(index)}</span></CardTitle><p className="mt-2 text-sm text-muted-foreground">Cumulative line-of-sight displacement · millimetres</p></div><Badge variant="outline" className="font-normal">{dateLabel(dataset.firstDate)} — {dateLabel(cutoff)}</Badge></div></CardHeader>
       <CardContent className="p-5 sm:p-6">
-        {!current ? <div role="status" className="space-y-5"><p className="flex items-center gap-2 text-sm text-muted-foreground"><LoaderCircle aria-hidden="true" className="size-4 animate-spin" />Loading {cellName(index)} history…</p><Skeleton className="h-[300px] w-full" /></div> : current.status === "error" ? <div role="alert" className="grid min-h-60 place-content-center text-center"><p className="font-medium">History could not be loaded.</p><p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">The selected cell remains available. Retry to read its observations; no substitute values are shown.</p><Button variant="outline" className="mx-auto mt-5" onClick={() => { setHistory(null); setAttempt(n => n + 1); }}><RotateCcw aria-hidden="true" />Retry history</Button></div> : <Tabs defaultValue="chart" key={selectedId}>
+        {!current ? <div role="status" className="space-y-5"><p className="flex items-center gap-2 text-sm text-muted-foreground"><LoaderCircle aria-hidden="true" className="size-4 animate-spin" />Loading {cellName(index)} history…</p><Skeleton className="h-[300px] w-full" /></div> : current.status === "error" ? <div role="alert" className="grid min-h-60 place-content-center text-center"><p className="font-medium">History could not be loaded.</p><p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">The selected cell remains available. Retry to read its observations; no substitute values are shown.</p><Button variant="outline" className="mx-auto mt-5" onClick={() => { setHistory(null); setAttempt(n => n + 1); }}><RotateCcw aria-hidden="true" />Retry history</Button></div> : <Tabs defaultValue="chart" key={`${selectedId}-${cutoff}`}>
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3"><TabsList aria-label="History view"><TabsTrigger value="chart"><ChartNoAxesCombined aria-hidden="true" className="size-4" />Chart</TabsTrigger><TabsTrigger value="table"><Table2 aria-hidden="true" className="size-4" />Table</TabsTrigger></TabsList><p className="text-xs text-muted-foreground">{summary?.valid} values · {summary?.missing} missing · {summary?.longestGapDays}-day longest acquisition gap</p></div>
-          <TabsContent value="chart"><HistoryChart observations={current.rows} /></TabsContent>
-          <TabsContent value="table"><HistoryTable observations={current.rows} /></TabsContent>
+          <TabsContent value="chart">{summary && summary.valid > 1 ? <HistoryChart observations={visibleRows!} /> : <div className="grid min-h-60 place-content-center text-center text-sm text-muted-foreground"><p>{summary?.valid === 1 ? "One finite estimate in this window." : "No finite estimates in this window."}</p><p className="mt-2">Open Table for the exact values, or choose a later cutoff.</p></div>}</TabsContent>
+          <TabsContent value="table"><HistoryTable observations={visibleRows!} /></TabsContent>
         </Tabs>}
       </CardContent>
+      <EvidenceActions key={`${selectedId}-${cutoff}-${attempt}`} dataset={dataset} cell={selected} rows={visibleRows} cutoff={cutoff} />
       <div className="border-t bg-muted/30 px-5 py-4 text-xs leading-5 text-muted-foreground sm:px-6">Positive values mean motion toward the satellite. Dots show individual archive estimates at their actual dates; missing values are not joined or filled. The zero line is the source reference, not a safety threshold.</div>
     </Card>
 
