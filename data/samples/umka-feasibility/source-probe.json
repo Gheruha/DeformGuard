@@ -1,0 +1,252 @@
+{
+  "checked_at": "2026-12-09T15:19:10.426Z",
+  "frame": "175A_04592_131313",
+  "search_bbox": [
+    20.25,
+    44.6,
+    20.45,
+    44.75
+  ],
+  "bbox_note": "Broad search area, not the landslide boundary",
+  "catalogue": "https://catalogue.ceda.ac.uk/uuid/5c8a8297aed24118b23440f6742b860e/",
+  "accepted_for_publication": false,
+  "scope": "Source feasibility only; a reachable file does not establish valid Umka observations",
+  "ceda_listing": {
+    "url": "https://data.ceda.ac.uk/neodc/comet/publications_data/AHB_LiCSBAS/v1.0/AHB_LiCSBAS_outputs.202512_unzipped/175A_04592_131313?json",
+    "bytes": 22078,
+    "sha256": "2928c5a555d670e6197e6ecd6b8365f33e8f0dbcd650ebdb9a214b52ccfe2818"
+  },
+  "files": [
+    {
+      "name": "175A_04592_131313.E.geo.tif",
+      "bytes": 121152
+    },
+    {
+      "name": "175A_04592_131313.EQA.dem_par",
+      "bytes": 384
+    },
+    {
+      "name": "175A_04592_131313.N.geo.tif",
+      "bytes": 128863
+    },
+    {
+      "name": "175A_04592_131313.U.geo.tif",
+      "bytes": 111918
+    },
+    {
+      "name": "175A_04592_131313.coh_avg.geo.tif",
+      "bytes": 226580
+    },
+    {
+      "name": "175A_04592_131313.coh_avg.png",
+      "bytes": 205341
+    },
+    {
+      "name": "175A_04592_131313.coh_avg_12.geo.tif",
+      "bytes": 226323
+    },
+    {
+      "name": "175A_04592_131313.coh_avg_12.png",
+      "bytes": 221157
+    },
+    {
+      "name": "175A_04592_131313.cum.h5",
+      "bytes": 371251611
+    },
+    {
+      "name": "175A_04592_131313.gacos.vel.tif",
+      "bytes": 252200
+    },
+    {
+      "name": "175A_04592_131313.geo.vlos_eur.tif",
+      "bytes": 24540805
+    },
+    {
+      "name": "175A_04592_131313.hgt.geo.tif",
+      "bytes": 235155
+    },
+    {
+      "name": "175A_04592_131313.iono.vel.tif",
+      "bytes": 125467
+    },
+    {
+      "name": "175A_04592_131313.loop_ph_avg_abs.geo.tif",
+      "bytes": 231280
+    },
+    {
+      "name": "175A_04592_131313.loop_ph_avg_abs.png",
+      "bytes": 221412
+    },
+    {
+      "name": "175A_04592_131313.n_unw.geo.tif",
+      "bytes": 102636
+    },
+    {
+      "name": "175A_04592_131313.n_unw.png",
+      "bytes": 219133
+    },
+    {
+      "name": "175A_04592_131313.tide.vel.tif",
+      "bytes": 182273
+    },
+    {
+      "name": "175A_04592_131313.vel.filt.geo.tif",
+      "bytes": 257292
+    },
+    {
+      "name": "175A_04592_131313.vel.filt.mskd.geo.tif",
+      "bytes": 257292
+    },
+    {
+      "name": "175A_04592_131313.vel.filt.mskd.png",
+      "bytes": 268580
+    },
+    {
+      "name": "175A_04592_131313.vel.filt.png",
+      "bytes": 267459
+    },
+    {
+      "name": "175A_04592_131313.vel.mskd.geo.tif",
+      "bytes": 254123
+    },
+    {
+      "name": "175A_04592_131313.vel.mskd.png",
+      "bytes": 267193
+    },
+    {
+      "name": "175A_04592_131313.vel_filt.mskd.eurasia.geo.png",
+      "bytes": 269038
+    },
+    {
+      "name": "175A_04592_131313.vel_filt.mskd.eurasia.geo.tif",
+      "bytes": 252424
+    },
+    {
+      "name": "175A_04592_131313.vstd.geo.tif",
+      "bytes": 218666
+    },
+    {
+      "name": "175A_04592_131313.vstd.png",
+      "bytes": 205901
+    },
+    {
+      "name": "175A_04592_131313.vstd_scaled.geo.tif",
+      "bytes": 402690
+    },
+    {
+      "name": "175A_04592_131313_mask_ts.png",
+      "bytes": 347663
+    },
+    {
+      "name": "175A_04592_131313_network.png",
+      "bytes": 1093572
+    },
+    {
+      "name": "metadata.txt",
+      "bytes": 248
+    },
+    {
+      "name": "vlos_eur.tif",
+      "bytes": 402690
+    }
+  ],
+  "grid": {
+    "url": "https://dap.ceda.ac.uk/neodc/comet/publications_data/AHB_LiCSBAS/v1.0/AHB_LiCSBAS_outputs.202512_unzipped/175A_04592_131313/175A_04592_131313.EQA.dem_par",
+    "bytes": 384,
+    "sha256": "22bcb696352c27bead5c5eac1c64e542254f02a32b0032eff008aad00af3952d"
+  },
+  "cube": {
+    "status": "not_downloaded",
+    "bytes": 371251611,
+    "command": ".venv/bin/python scripts/data/inspect_sample.py",
+    "method": "Bounded HTTP ranges; no whole-file download required"
+  },
+  "flatsim": {
+    "receipt": {
+      "url": "https://geodes-portal.cnes.fr/api/stac/search?collections=FLATSIM_TIMESERIE&bbox=20.25,44.60,20.45,44.75&limit=5",
+      "bytes": 31238,
+      "sha256": "41da8e073cf390000e3840a785c77c6b1122e2215c7deaa29f257c0f44a3bfeb"
+    },
+    "search_limit": 5,
+    "exhaustive": false,
+    "candidates": [
+      {
+        "id": "URN:FEATURE:DATA:gdh:dc238acd-6724-323a-ac94-948c79586b5f:V1",
+        "bbox": [
+          15.717638599,
+          40.210964905,
+          20.495420199,
+          46.937636953
+        ],
+        "visibility": "private",
+        "resolution_value": 320,
+        "resolution_units": "unverified",
+        "start": "2020-05-05T00:00:00Z",
+        "end": "2025-08-25T00:00:00Z",
+        "access": "Metadata only; private products not downloaded"
+      },
+      {
+        "id": "URN:FEATURE:DATA:gdh:e7675c20-d080-3e08-bb95-9242ad837377:V1",
+        "bbox": [
+          17.517639144,
+          38.334299527,
+          22.155420632,
+          45.193193903
+        ],
+        "visibility": "private",
+        "resolution_value": 320,
+        "resolution_units": "unverified",
+        "start": "2015-04-02T00:00:00Z",
+        "end": "2021-04-30T00:00:00Z",
+        "access": "Metadata only; private products not downloaded"
+      },
+      {
+        "id": "URN:FEATURE:DATA:gdh:e2fd6743-86a8-31ce-95db-0a57325be99d:V1",
+        "bbox": [
+          15.717638599,
+          40.210964905,
+          20.495420199,
+          46.937636953
+        ],
+        "visibility": "private",
+        "resolution_value": 320,
+        "resolution_units": "unverified",
+        "start": "2014-11-03T00:00:00Z",
+        "end": "2021-04-30T00:00:00Z",
+        "access": "Metadata only; private products not downloaded"
+      },
+      {
+        "id": "URN:FEATURE:DATA:gdh:96447f57-6fa1-3f39-b3b7-59b021ebe422:V1",
+        "bbox": [
+          16.005694626,
+          41.092910813,
+          20.390142578,
+          46.141803741
+        ],
+        "visibility": "private",
+        "resolution_value": 320,
+        "resolution_units": "unverified",
+        "start": "2020-05-04T00:00:00Z",
+        "end": "2025-08-30T00:00:00Z",
+        "access": "Metadata only; private products not downloaded"
+      },
+      {
+        "id": "URN:FEATURE:DATA:gdh:2c8bf538-6c02-31e5-bf5f-291f96122294:V1",
+        "bbox": [
+          16.005694626,
+          41.092910813,
+          20.390142578,
+          46.141803741
+        ],
+        "visibility": "private",
+        "resolution_value": 320,
+        "resolution_units": "unverified",
+        "start": "2014-12-20T00:00:00Z",
+        "end": "2021-04-29T00:00:00Z",
+        "access": "Metadata only; private products not downloaded"
+      }
+    ],
+    "licence_review": "CNES product CC BY-NC 4.0 conflicts with generic STAC Apache link; resolve before reuse"
+  },
+  "errors": []
+}
