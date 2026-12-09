@@ -13,4 +13,6 @@ out/
 coverage/
 playwright-report/
 test-results/
+data/raw/
+data/feasibility/
 

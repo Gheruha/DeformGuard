@@ -21,7 +21,8 @@ the workspace labels this as “Insufficient data.”
 | `components/` | Shared components, including generated shadcn/ui primitives |
 | `lib/` | Typed Supabase catalog query and application data boundary |
 | `supabase/` | Versioned schema migration, pilot configuration, permission tests |
-| `tests/` | Data-connection behavior tests |
+| `tests/` | Data-connection and bounded-download behavior tests |
+| `scripts/data/` | Reproducible source checks and bounded research-sample extraction |
 | `server/` | Existing Python FastAPI contract skeleton; deferred and not used by this website |
 | `docs/` | Architecture, roadmap, and documentation for each feature |
 
@@ -70,7 +71,7 @@ npm run check
 npm run build
 ```
 
-`check` runs linting, TypeScript checking, and the catalog connection tests.
+`check` runs linting, TypeScript checking, catalog connection tests, and download failure tests.
 Route types are generated first so the check also works without a prior build.
 `build` verifies the production Next.js build. To test that build locally, use
 `npm start` after stopping the dev server on the same port.
@@ -130,21 +131,24 @@ Webpack production build passes locally and on Vercel.
 
 ## Working together
 
-The foundation is committed as `8039dcb` on `feat/project-foundation`. Planning
-continues on `docs/research-plan`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
+The foundation is committed as `8039dcb` on `feat/project-foundation`. The plan is committed as `faa5abd`; data acquisition work is on
+`feat/data-feasibility`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 branch conventions, commit guidance, and the feature-documentation checklist.
 Implementation notes:
 
 - [001: Web foundation](docs/features/001-web-foundation.md)
 - [002: Supabase pilot catalog](docs/features/002-supabase-foundation.md)
 - [003: Dark mode and UI refinement](docs/features/003-theme-and-ui.md)
+- [004: Reproducible Umka data acquisition](docs/features/004-data-feasibility.md)
 - [Architecture and repository assessment](docs/architecture.md)
 - [Next milestones](docs/roadmap.md)
 - [Research: problem, sources, and scientific limits](docs/research/problem-and-data.md)
 - [Build plan: scope, data gates, branches, commits, tests, and demo delivery](docs/implementation-plan.md)
 
-The next implementation starts with the data-feasibility gate. No observations
-have been acquired or imported by the planning documentation work.
+A small real regional sample near Umka has been extracted for research. It has
+not passed the publication checks or been imported into the website. Run
+`npm run data:probe` for source metadata; follow feature 004 for the Python
+extractor, scientific limits, and saved evidence.
 
 Official references: [Next.js deployment](https://nextjs.org/docs/app/getting-started/deploying),
 [shadcn/ui with Next.js](https://ui.shadcn.com/docs/installation/next),
