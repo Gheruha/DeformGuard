@@ -54,10 +54,12 @@ the dashboard still reported Catalog connected and Insufficient data.
 ## Git and migration handoff
 
 The deployment used a source snapshot through Vercel, not a Git-triggered build.
-The local changes are on `feat/project-foundation` and remain uncommitted.
-See [CONTRIBUTING.md](../CONTRIBUTING.md) for the three proposed commit groups.
+The source was uncommitted at deployment time. The foundation has since been
+committed as `8039dcb` on `feat/project-foundation`. Planning documentation is
+being developed on `docs/research-plan`; see
+[CONTRIBUTING.md](../CONTRIBUTING.md) for the current Git workflow.
 
-After reviewing and committing the branch, push it and open a PR against
+The foundation branch now tracks its remote. Review it in a PR against
 `master`. Connect the existing Vercel project to `Gheruha/DeformGuard`, with the
 repository root as the application root. Confirm `master` is the production
 branch. Merge after preview checks pass so future feature branches receive

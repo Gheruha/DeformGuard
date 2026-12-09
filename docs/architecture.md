@@ -7,6 +7,12 @@ Use Supabase as the managed database foundation. Retain the existing Python
 server for possible scientific processing and geospatial API work after the
 first dataset is understood. The first website does not depend on that server.
 
+The [implementation plan](implementation-plan.md) now defines the proposed
+versioned-data pipeline and evidence UI. Its architecture is planned, not yet
+implemented. [Source research](research/problem-and-data.md) makes native
+resolution and actual Umka pixel validity explicit gates: regional products
+must not be presented as precise road-section or building measurements.
+
 Supabase and FastAPI solve different parts of the eventual system. Supabase
 provides PostgreSQL and can supply authentication and object storage. FastAPI is
 a way to expose Python application logic over HTTP. Adding Supabase would not

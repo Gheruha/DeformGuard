@@ -21,25 +21,22 @@ members' uncommitted changes. Update from the remote before creating the next
 feature branch. Avoid combining a new UI feature, unrelated server cleanup, and
 scientific-model changes into the same review.
 
-## Suggested commits for this foundation
+## Current baseline and next commits
 
-These are proposed groups; inspect the actual diff before staging. The foundation
-work does not automatically create commits.
+The foundation is committed as `8039dcb` with message
+`feat(web): add themed Next.js pilot workspace with Supabase status`.
+Do not rewrite that commit merely to split the earlier proposed file groups.
+The research/plan branch is `docs/research-plan`; its suggested commit is
+`docs: define evidence-based product and delivery plan`.
 
-| Commit message | Files to include |
-| --- | --- |
-| `feat(db): add read-only Umka pilot catalog` | `supabase/`, `docs/features/002-supabase-foundation.md` |
-| `feat(web): add themed Next.js pilot workspace with Supabase status` | `app/`, `components/`, `lib/`, `tests/`, package files and lockfile, TypeScript/Next.js/Tailwind/ESLint configuration, `.env.example`, `.nvmrc`, `.gitignore`, `.vercelignore`, `docs/features/001-web-foundation.md`, `docs/features/003-theme-and-ui.md` |
-| `docs: document architecture setup and delivery milestones` | `README.md`, `CONTRIBUTING.md`, `docs/architecture.md`, `docs/roadmap.md`, `docs/deployment.md` |
+Future feature branches, commit messages, dependencies, and acceptance criteria
+are in [the implementation plan](docs/implementation-plan.md). The next one is
+`feat/data-feasibility`. Until the foundation reaches `master`, base dependent
+work on the current foundation and document any stacked PR relationship.
 
 Use `git diff --cached` before each commit. Stage named files or directories so
 local environment files, deployment state, and unrelated work are not included.
 Commit the package lockfile together with dependency changes.
-
-The theme refinement currently shares the uncommitted web foundation. Include it
-in the web commit above. If the foundation has already been committed in another
-checkout, use `feat(ui): add dark mode and refine shadcn components` for that
-incremental change.
 
 `next-env.d.ts` and `.next/` are generated and ignored. `npm run typecheck`
 generates route types before checking TypeScript, including in a fresh checkout.

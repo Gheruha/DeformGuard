@@ -130,15 +130,21 @@ Webpack production build passes locally and on Vercel.
 
 ## Working together
 
-Work is on `feat/project-foundation`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
-branch conventions, suggested commit groups, and the feature-documentation
-checklist. Implementation notes:
+The foundation is committed as `8039dcb` on `feat/project-foundation`. Planning
+continues on `docs/research-plan`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
+branch conventions, commit guidance, and the feature-documentation checklist.
+Implementation notes:
 
 - [001: Web foundation](docs/features/001-web-foundation.md)
 - [002: Supabase pilot catalog](docs/features/002-supabase-foundation.md)
 - [003: Dark mode and UI refinement](docs/features/003-theme-and-ui.md)
 - [Architecture and repository assessment](docs/architecture.md)
 - [Next milestones](docs/roadmap.md)
+- [Research: problem, sources, and scientific limits](docs/research/problem-and-data.md)
+- [Build plan: scope, data gates, branches, commits, tests, and demo delivery](docs/implementation-plan.md)
+
+The next implementation starts with the data-feasibility gate. No observations
+have been acquired or imported by the planning documentation work.
 
 Official references: [Next.js deployment](https://nextjs.org/docs/app/getting-started/deploying),
 [shadcn/ui with Next.js](https://ui.shadcn.com/docs/installation/next),
