@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Component, useCallback, useEffect, useState, type ReactNode } from "react";
+import { Component, useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Check, ChartNoAxesCombined, CircleHelp, Layers3, LoaderCircle, MapPin, RotateCcw, Satellite, Table2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,8 +12,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { HistoryTable } from "./history-table";
 import { CutoffControls, EvidenceActions } from "./evidence-controls";
-import { observationsThrough } from "@/lib/evidence-export";
-import { dateLabel, historySummary, readHistoryResponse, type ArchiveCell, type ArchiveObservation, type ArchiveSummary } from "@/lib/archive-view";
+import { RegionalComparison } from "./regional-comparison";
+import { useHistories } from "./use-histories";
+import { comparisonStart, regionalTrend, type ComparisonWindow } from "@/lib/regional-trends";
+import { dateLabel, historySummary, type ArchiveCell, type ArchiveSummary } from "@/lib/archive-view";
 
 const CellMap = dynamic(() => import("./cell-map"), { ssr: false, loading: () => <Skeleton className="h-[340px] rounded-none sm:h-[420px]" /> });
 const HistoryChart = dynamic(() => import("./history-chart"), { ssr: false, loading: () => <Skeleton className="h-[300px] w-full sm:h-[340px]" /> });
@@ -23,7 +25,6 @@ class MapBoundary extends Component<{ children: ReactNode }, { failed: boolean }
   render() { return this.state.failed ? <div className="grid h-[340px] place-content-center p-8 text-center text-muted-foreground sm:h-[420px]"><MapPin className="mx-auto mb-4 size-8" aria-hidden="true" /><p>Map unavailable.</p><p className="mt-2 text-sm">Select any cell below to explore its history.</p></div> : this.props.children; }
 }
 
-type HistoryState = { cellId: string; status: "ready"; rows: ArchiveObservation[] } | { cellId: string; status: "error" } | null;
 const cellName = (index: number) => `Cell ${String(index + 1).padStart(2, "0")}`;
 function qualityValue(cell: ArchiveCell, key: string, digits = 0, unit = "") {
   const value = cell.quality && typeof cell.quality === "object" && !Array.isArray(cell.quality) ? cell.quality[key] : null;
@@ -32,36 +33,27 @@ function qualityValue(cell: ArchiveCell, key: string, digits = 0, unit = "") {
 
 export function ArchiveExplorer({ dataset, cells }: { dataset: ArchiveSummary; cells: ArchiveCell[] }) {
   const [selectedId, setSelectedId] = useState(() => cells.find(c => c.cell_id === "r76c206")?.cell_id ?? cells[0].cell_id);
-  const [history, setHistory] = useState<HistoryState>(null);
-  const [attempt, setAttempt] = useState(0);
+  const { histories, attempt, reload } = useHistories(dataset, cells);
   const [cutoff, setCutoff] = useState(dataset.lastDate);
+  const [window, setWindow] = useState<ComparisonWindow>("365");
+  const [notes, setNotes] = useState<Record<string, string>>({});
+  const start = comparisonStart(dataset.firstDate, cutoff, window);
+  const noteKey = `${selectedId}:${start}:${cutoff}`;
+  const historyPanel = useRef<HTMLDivElement>(null);
   const selectCell = useCallback((id: string) => setSelectedId(id), []);
   const selected = cells.find(c => c.cell_id === selectedId)!;
   const index = cells.indexOf(selected);
-  const current = history?.cellId === selectedId ? history : null;
-  const visibleRows = current?.status === "ready" ? observationsThrough(current.rows, cutoff) : null;
+  const current = histories[selectedId];
+  const visibleRows = current?.status === "ready" ? current.rows.filter(row => row.observed_on >= start && row.observed_on <= cutoff) : null;
   const summary = visibleRows ? historySummary(visibleRows) : null;
-
-  useEffect(() => {
-    const controller = new AbortController();
-    let active = true;
-    async function load() {
-      try {
-        const params = new URLSearchParams({ dataset: dataset.id, cell: selectedId });
-        const response = await fetch(`/api/observations/history?${params}`, { cache: "no-store", signal: AbortSignal.any([controller.signal, AbortSignal.timeout(16000)]) });
-        if (!response.ok) throw new Error("History request failed");
-        const rows = readHistoryResponse(await response.json(), dataset, selectedId);
-        if (active) setHistory({ cellId: selectedId, status: "ready", rows });
-      } catch {
-        if (active) setHistory({ cellId: selectedId, status: "error" });
-      }
-    }
-    void load();
-    return () => { active = false; controller.abort(); };
-  }, [dataset, selectedId, attempt]);
+  const comparisons = useMemo(() => cells.map(cell => {
+    const history = histories[cell.cell_id];
+    return { cell, trend: history?.status === "ready" ? regionalTrend(history.rows, start, cutoff) : null };
+  }), [cells, histories, start, cutoff]);
 
   return <TooltipProvider delayDuration={200}>
     <CutoffControls dataset={dataset} cutoff={cutoff} onApply={setCutoff} />
+    <RegionalComparison rows={comparisons} histories={histories} selectedId={selectedId} start={start} cutoff={cutoff} window={window} onWindow={setWindow} onSelect={id => { selectCell(id); historyPanel.current?.focus({ preventScroll: true }); historyPanel.current?.scrollIntoView({ block: "start" }); }} onReload={reload} />
     <div className="grid items-start gap-6 lg:grid-cols-[1.65fr_1fr]">
       <Card className="min-w-0 gap-0 overflow-hidden py-0 shadow-none">
         <CardHeader className="flex flex-row items-center justify-between border-b px-5 py-5 sm:px-6"><CardTitle className="flex items-center gap-2 text-base" role="heading" aria-level={2}><Layers3 aria-hidden="true" className="size-4 text-primary" />Native measurement cells</CardTitle><Badge variant="secondary">{cells.length} cells</Badge></CardHeader>
@@ -88,16 +80,16 @@ export function ArchiveExplorer({ dataset, cells }: { dataset: ArchiveSummary; c
       </Card>
     </div>
 
-    <Card className="mt-6 min-w-0 gap-0 overflow-hidden py-0 shadow-none" aria-busy={!current}>
-      <CardHeader className="border-b px-5 py-5 sm:px-6"><div className="flex flex-wrap items-center justify-between gap-3"><div><CardTitle role="heading" aria-level={2} className="flex items-center gap-2 text-base"><ChartNoAxesCombined aria-hidden="true" className="size-4 text-primary" />Displacement history <span className="font-normal text-muted-foreground">· {cellName(index)}</span></CardTitle><p className="mt-2 text-sm text-muted-foreground">Cumulative line-of-sight displacement · millimetres</p></div><Badge variant="outline" className="font-normal">{dateLabel(dataset.firstDate)} — {dateLabel(cutoff)}</Badge></div></CardHeader>
+    <Card ref={historyPanel} tabIndex={-1} aria-label="Selected cell evidence" className="mt-6 min-w-0 scroll-mt-24 gap-0 overflow-hidden py-0 shadow-none focus-visible:outline-2 focus-visible:outline-primary" aria-busy={!current}>
+      <CardHeader className="border-b px-5 py-5 sm:px-6"><div className="flex flex-wrap items-center justify-between gap-3"><div><CardTitle role="heading" aria-level={2} className="flex items-center gap-2 text-base"><ChartNoAxesCombined aria-hidden="true" className="size-4 text-primary" />Displacement history <span className="font-normal text-muted-foreground">· {cellName(index)}</span></CardTitle><p className="mt-2 text-sm text-muted-foreground">Cumulative line-of-sight displacement · millimetres</p></div><Badge variant="outline" className="font-normal">{dateLabel(start)} — {dateLabel(cutoff)}</Badge></div></CardHeader>
       <CardContent className="p-5 sm:p-6">
-        {!current ? <div role="status" className="space-y-5"><p className="flex items-center gap-2 text-sm text-muted-foreground"><LoaderCircle aria-hidden="true" className="size-4 animate-spin" />Loading {cellName(index)} history…</p><Skeleton className="h-[300px] w-full" /></div> : current.status === "error" ? <div role="alert" className="grid min-h-60 place-content-center text-center"><p className="font-medium">History could not be loaded.</p><p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">The selected cell remains available. Retry to read its observations; no substitute values are shown.</p><Button variant="outline" className="mx-auto mt-5" onClick={() => { setHistory(null); setAttempt(n => n + 1); }}><RotateCcw aria-hidden="true" />Retry history</Button></div> : <Tabs defaultValue="chart" key={`${selectedId}-${cutoff}`}>
+        {!current ? <div role="status" className="space-y-5"><p className="flex items-center gap-2 text-sm text-muted-foreground"><LoaderCircle aria-hidden="true" className="size-4 animate-spin" />Loading {cellName(index)} history…</p><Skeleton className="h-[300px] w-full" /></div> : current.status === "error" ? <div role="alert" className="grid min-h-60 place-content-center text-center"><p className="font-medium">History could not be loaded.</p><p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">The selected cell remains available. Retry to read its observations; no substitute values are shown.</p><Button variant="outline" className="mx-auto mt-5" onClick={reload}><RotateCcw aria-hidden="true" />Retry history</Button></div> : <Tabs defaultValue="chart" key={`${selectedId}-${start}-${cutoff}`}>
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3"><TabsList aria-label="History view"><TabsTrigger value="chart"><ChartNoAxesCombined aria-hidden="true" className="size-4" />Chart</TabsTrigger><TabsTrigger value="table"><Table2 aria-hidden="true" className="size-4" />Table</TabsTrigger></TabsList><p className="text-xs text-muted-foreground">{summary?.valid} values · {summary?.missing} missing · {summary?.longestGapDays}-day longest acquisition gap</p></div>
           <TabsContent value="chart">{summary && summary.valid > 1 ? <HistoryChart observations={visibleRows!} /> : <div className="grid min-h-60 place-content-center text-center text-sm text-muted-foreground"><p>{summary?.valid === 1 ? "One finite estimate in this window." : "No finite estimates in this window."}</p><p className="mt-2">Open Table for the exact values, or choose a later cutoff.</p></div>}</TabsContent>
           <TabsContent value="table"><HistoryTable observations={visibleRows!} /></TabsContent>
         </Tabs>}
       </CardContent>
-      <EvidenceActions key={`${selectedId}-${cutoff}-${attempt}`} dataset={dataset} cell={selected} rows={visibleRows} cutoff={cutoff} />
+      <EvidenceActions key={`${selectedId}-${start}-${cutoff}-${attempt}`} dataset={dataset} cell={selected} rows={visibleRows} cutoff={cutoff} start={start} note={notes[noteKey] ?? ""} onNoteChange={note => setNotes(previous => ({ ...previous, [noteKey]: note }))} trend={comparisons[index].trend} />
       <div className="border-t bg-muted/30 px-5 py-4 text-xs leading-5 text-muted-foreground sm:px-6">Positive values mean motion toward the satellite. Dots show individual archive estimates at their actual dates; missing values are not joined or filled. The zero line is the source reference, not a safety threshold.</div>
     </Card>
 

@@ -25,7 +25,11 @@ Python server remains an unused contract skeleton.
 
 Completed branches: `feat/data-feasibility`, `feat/observation-import`, and
 `feat/map-history`. Historical cutoff filtering and CSV/printable briefing
-exports are implemented on `feat/evidence-export` (awaiting commit and preview).
+exports are committed as `28cd239` on `feat/evidence-export`.
+Regional trend comparison and selection-scoped analyst notes are implemented on
+`feat/regional-comparison`, based on that commit. See
+[feature 008](features/008-regional-comparison.md) for verification and the
+remaining preview/download acceptance checks.
 
 1. **`feat/inspection-baseline`, deferred:** add robust trends and explainable
    screening only if spatial support, temporal coverage, and calibration pass.
@@ -33,7 +37,9 @@ exports are implemented on `feat/evidence-export` (awaiting commit and preview).
    prepare the short video, pitch content, SWOT/PESTEL, and business canvas.
 
 The regional archive does not pass the asset-attribution/calibration gate, so
-rankings remain deferred. Demo release preparation is the next active step.
+rankings remain deferred. The regional comparison adds exploratory, explicitly
+limited trends without claiming asset screening. Demo release preparation follows
+its review and preview verification.
 These remaining branches are planned, not completed features. Estimates, dependencies,
 commit messages, and acceptance tests are in the detailed plan.
 
