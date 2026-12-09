@@ -59,12 +59,10 @@ committed as `8039dcb` on `feat/project-foundation`. Planning documentation is
 being developed on `docs/research-plan`; see
 [CONTRIBUTING.md](../CONTRIBUTING.md) for the current Git workflow.
 
-The foundation branch now tracks its remote. Review it in a PR against
-`master`. Connect the existing Vercel project to `Gheruha/DeformGuard`, with the
-repository root as the application root. Confirm `master` is the production
-branch. Merge after preview checks pass so future feature branches receive
-preview deployments and merges update production. Do not deploy the old
-`master` contents before the frontend is merged.
+Git integration is now connected to `Gheruha/DeformGuard`: PR #5 triggered a
+preview build of `feat/map-history` at commit `7634d22`. Keep the repository root
+as the application root and merge only after the preview check passes. The
+earlier successful production deployments below used local source snapshots.
 
 The hosted migration has version `20261209140518`; the checked-in filename
 matches it. The initial migration is already applied to the current project.
@@ -95,6 +93,38 @@ Verified after deployment:
   dropdown/tab controls changed selection and view correctly.
 - No browser warnings/errors were observed. The deployment's runtime error/fatal
   log query over the last 15 minutes returned no matching records.
+
+## PR preview build fix — 9 December 2026
+
+Deployment `dpl_GdVNomWa4m2JnbS9FZaNSoyFpK3U` failed TypeScript checking because
+`lib/supabase/database.types.ts` was missing after Vercel's ignore filtering.
+The file was committed, but the unanchored `supabase/` rule in `.vercelignore`
+matched both the root tooling directory and the application directory.
+
+The rule is now `/supabase/`: only root database tooling is excluded. Application
+types remain in the deployment. Environment-file exclusions remain unchanged.
+The earlier production snapshot explicitly included the types and therefore
+did not exercise this Git-deployment failure. See the
+[Vercel ignore documentation](https://vercel.com/docs/deployments/vercel-ignore).
+
+Verification: the old rules exclude the application types; the corrected rules
+retain them while still excluding root migrations and `.env.local`. A fresh
+temporary copy of Git-tracked files, filtered with the corrected rules, passes
+the Node 24 production build without environment files or existing build output
+(reusing installed dependencies). Repository lint, TypeScript and all 13 tests
+also pass. This fix remains local until committed and pushed; the failed PR
+check requires a new Git-triggered build.
+
+On `feat/map-history`:
+
+```bash
+git add .vercelignore README.md docs/deployment.md
+git commit -m "fix(deploy): retain Supabase types in Vercel builds"
+git push origin feat/map-history
+```
+
+Expect the new Vercel check to pass TypeScript and reach `READY`; open its preview
+dashboard afterward. Retrying the old commit does not include this fix.
 
 ## Current limit
 

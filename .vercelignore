@@ -1,5 +1,6 @@
 server/
-supabase/
+# Exclude root migration/tooling files, but keep lib/supabase application types.
+/supabase/
 docs/
 tests/
 .git/

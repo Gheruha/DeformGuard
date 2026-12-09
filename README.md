@@ -129,7 +129,7 @@ repeat the browser and HTTP checks against the deployed URL.
 
 The first production deployment is live and its catalog read was verified on
 9 December 2026. It was deployed directly from local source through Vercel;
-automatic Git deployments are not connected yet. See the
+Git integration now runs preview builds for pull requests. See the
 [deployment record](docs/deployment.md) for verified results and the Git handoff.
 
 The build and dev scripts select Webpack explicitly. The initial Turbopack
