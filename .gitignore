@@ -16,3 +16,5 @@ test-results/
 data/raw/
 data/feasibility/
 
+data/normalized/
+supabase/.temp/

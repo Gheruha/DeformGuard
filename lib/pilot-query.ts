@@ -9,7 +9,7 @@ export type PilotStatus = {
 
 export type SupabaseConfig = { url?: string; publishableKey?: string };
 
-function validConfig(url: string, key: string): boolean {
+export function validConfig(url: string, key: string): boolean {
   try {
     const parsed = new URL(url);
     const local = ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname);

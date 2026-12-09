@@ -8,10 +8,11 @@ Road 26 in Umka, Serbia. The intended workflow is to select a road section,
 understand why it was flagged, and inspect its dated displacement history and
 measurement quality before deciding on a field visit.
 
-This first increment provides a Next.js website, a pilot workspace, and a real
-read-only connection to the Supabase pilot catalog. **No validated measurements
-have been imported.** Maps, time series, and inspection rankings are pending;
-the workspace labels this as “Insufficient data.”
+The Next.js website and pilot catalog are live. A reviewed regional historical
+archive is now published in Supabase: nine native cells, 356 dates, and 3,204
+records. This branch adds its read API. The deployed frontend still shows the
+earlier empty state; map/chart integration and deployment are next. The archive
+does not support road-level rankings or safety assessments.
 
 ## Stack and repository
 
@@ -71,7 +72,7 @@ npm run check
 npm run build
 ```
 
-`check` runs linting, TypeScript checking, catalog connection tests, and download failure tests.
+`check` runs linting, TypeScript checking, and the connection, download, release-integrity and observation-query tests.
 Route types are generated first so the check also works without a prior build.
 `build` verifies the production Next.js build. To test that build locally, use
 `npm start` after stopping the dev server on the same port.
@@ -103,11 +104,14 @@ curl -i http://localhost:3000/api/readiness
 | Endpoint | Expected result |
 | --- | --- |
 | `/api/health` | HTTP 200: the web process responds |
-| `/api/readiness` | HTTP 200 only after reading the Umka catalog row; otherwise HTTP 503 |
+| `/api/readiness` | HTTP 200 only when the catalog and published archive are readable; otherwise HTTP 503 |
+| `/api/observations` | Latest published dataset and eligible native cells |
+| `/api/observations/history?dataset=ID&cell=r76c206` | Complete history for a pinned dataset and cell |
 
-Readiness always includes `"measurements":"not_configured"` in this increment.
-It checks the pilot catalog, not scientific data readiness. Database permission
-checks are documented in [Supabase README](supabase/README.md).
+Readiness reports archive access independently of catalog connectivity. A `ready`
+archive is historical provider data, not a current road safety assessment.
+See [feature 005](docs/features/005-observation-import.md) for reproduction,
+API checks, isolated database tests and the deployment boundary.
 
 ## Vercel setup
 
@@ -131,8 +135,9 @@ Webpack production build passes locally and on Vercel.
 
 ## Working together
 
-The foundation is committed as `8039dcb` on `feat/project-foundation`. The plan is committed as `faa5abd`; data acquisition work is on
-`feat/data-feasibility`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
+The foundation is committed as `8039dcb` and the plan as `faa5abd`. Observation
+import work is on `feat/observation-import`, based on feasibility commit
+`b5864ec`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 branch conventions, commit guidance, and the feature-documentation checklist.
 Implementation notes:
 
@@ -140,15 +145,16 @@ Implementation notes:
 - [002: Supabase pilot catalog](docs/features/002-supabase-foundation.md)
 - [003: Dark mode and UI refinement](docs/features/003-theme-and-ui.md)
 - [004: Reproducible Umka data acquisition](docs/features/004-data-feasibility.md)
+- [005: Validated import and observation API](docs/features/005-observation-import.md)
 - [Architecture and repository assessment](docs/architecture.md)
 - [Next milestones](docs/roadmap.md)
 - [Research: problem, sources, and scientific limits](docs/research/problem-and-data.md)
 - [Build plan: scope, data gates, branches, commits, tests, and demo delivery](docs/implementation-plan.md)
 
-A small real regional sample near Umka has been extracted for research. It has
-not passed the publication checks or been imported into the website. Run
-`npm run data:probe` for source metadata; follow feature 004 for the Python
-extractor, scientific limits, and saved evidence.
+The regional release passed the source-convention, mask and geometry review
+for historical archive display. It preserves missing values and the original
+reference. Follow feature 005 for its import and API; the feasibility snapshot
+remains unchanged as the original research record.
 
 Official references: [Next.js deployment](https://nextjs.org/docs/app/getting-started/deploying),
 [shadcn/ui with Next.js](https://ui.shadcn.com/docs/installation/next),
