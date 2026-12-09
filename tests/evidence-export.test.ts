@@ -74,3 +74,24 @@ test("printable briefing is self-contained, escapes source text, and retains mis
   assert.ok(briefing.includes("Open Government Licence v3.0"));
   assert.ok(briefing.includes(retrospectiveNotice));
 });
+
+test("investigation exports use the shared window and retain safely escaped, unvalidated notes", () => {
+  const note = '=test,"quoted"\n<script>alert(1)</script>';
+  const snapshot = evidenceSnapshot(dataset, cell, rows, "2020-02-10", generatedAt, { start: "2020-01-13", note });
+  assert.deepEqual(snapshot.observations, rows.slice(1, 3));
+  assert.equal(snapshot.metadata.export_version, "deformguard-evidence-v2");
+  assert.equal(snapshot.metadata.analyst_note, note);
+  assert.equal(snapshot.metadata.analysis_status, "not_estimated");
+  assert.equal(snapshot.metadata.analysis_rate_mm_per_year, "");
+  assert.equal(snapshot.metadata.analysis_first_finite_date, "2020-01-13");
+  assert.equal(snapshot.metadata.analysis_gap_multiplier, 3);
+  assert.equal(snapshot.metadata.analysis_days_per_year, 365.25);
+  assert.match(evidenceCsv(snapshot), /"'=test,""quoted""/);
+  const brief = evidenceBriefing(snapshot);
+  assert.ok(brief.includes("Not estimated"));
+  assert.ok(brief.includes("not independently validated"));
+  assert.ok(brief.includes("&lt;script&gt;"));
+  assert.ok(!brief.includes("<script>"));
+  assert.throws(() => evidenceSnapshot(dataset, cell, rows, "2020-02-10", generatedAt, { start: "2020-02-11", note }));
+  assert.throws(() => evidenceSnapshot(dataset, cell, rows, "2020-02-10", generatedAt, { start: "2020-01-13", note: "x".repeat(1501) }));
+});

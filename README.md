@@ -12,10 +12,11 @@ The Next.js website and pilot catalog are live. A reviewed regional historical
 archive is now published in Supabase: nine native cells, 356 dates, and 3,204
 records. The live archive explorer connects native cell footprints to dated charts,
 exact-value tables, quality fields and source attribution. The archive does not
-support road-level rankings or safety assessments. This branch adds historical
-cutoff selection and traceable CSV/printable
-briefing downloads; see [feature 007](docs/features/007-evidence-export.md) for
-checks and the deployment record for the current hosted version.
+support road-level rankings or safety assessments. Historical cutoffs and traceable
+CSV/printable briefings are implemented. This branch adds a shared-period comparison
+of exploratory regional trends and analyst notes in exports; see
+[feature 008](docs/features/008-regional-comparison.md) for checks and limitations.
+The deployment record identifies the current hosted version.
 
 ## Stack and repository
 
@@ -75,7 +76,7 @@ npm run check
 npm run build
 ```
 
-`check` runs linting, TypeScript checking, and the connection, download, release-integrity, observation-query, archive-display and evidence-export tests.
+`check` runs linting, TypeScript checking, and the connection, download, release-integrity, observation-query, archive-display, evidence-export, regional-trend and concurrent-loader tests.
 Route types are generated first so the check also works without a prior build.
 Copied generated files such as `.next/types/routes.d 2.ts` are excluded from
 TypeScript; canonical generated files and application code remain checked.
@@ -87,8 +88,10 @@ Then verify these behaviors in your browser:
 1. `/` opens and “Explore the pilot” takes you to `/dashboard`.
 2. The dashboard identifies Umka and State Road 26, with nine native cells and
    a historical acquisition window of 2016–2024.
-3. Select Cell 05: expect 347 available values and nine missing values. Use the
-   map, cell buttons and dropdown; the chart title and quality must follow.
+3. The default trailing year shows nine estimates. Cell 05 has 31 finite values
+   and a −16.11 mm/year exploratory LOS trend. Selecting Archive through cutoff
+   restores its 347 finite and nine missing values. See
+   [feature 008](docs/features/008-regional-comparison.md) for comparison, note and export checks.
 4. Open Table, page through dates, and return to Chart. Missing values remain
    missing and zero remains a valid observation. See [feature 006](docs/features/006-map-history.md).
 5. In a separate local environment, unset both Supabase values and restart:
@@ -143,7 +146,8 @@ Webpack production build passes locally and on Vercel.
 The foundation is committed as `8039dcb` and the plan as `faa5abd`. Observation
 import is committed as `f7a69dd`. The archive explorer is on `feat/map-history`,
 based on that commit. Evidence export work is on `feat/evidence-export`, based
-on the map/history deployment fix `da15e23`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
+on the map/history deployment fix `da15e23` and committed as `28cd239`.
+Regional comparison work is on `feat/regional-comparison`, based on `28cd239`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 branch conventions, commit guidance, and the feature-documentation checklist.
 Implementation notes:
 
@@ -154,6 +158,7 @@ Implementation notes:
 - [005: Validated import and observation API](docs/features/005-observation-import.md)
 - [006: Native-cell map and displacement history](docs/features/006-map-history.md)
 - [007: Historical cutoffs and evidence exports](docs/features/007-evidence-export.md)
+- [008: Regional trends and investigation notes](docs/features/008-regional-comparison.md)
 - [Architecture and repository assessment](docs/architecture.md)
 - [Next milestones](docs/roadmap.md)
 - [Research: problem, sources, and scientific limits](docs/research/problem-and-data.md)
