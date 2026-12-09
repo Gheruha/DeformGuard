@@ -53,7 +53,7 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                <p className="mt-6 text-sm leading-6 text-teal-100/70">Planned workflow. Measurement data has not been imported yet.</p>
+                <p className="mt-6 text-sm leading-6 text-teal-100/70">Explore real regional observations from 2016–2024. Road-level inspection rankings remain a future step.</p>
               </div>
             </div>
           </div>
@@ -70,7 +70,7 @@ export default function Home() {
         <section id="approach" className="page-width scroll-mt-24 py-20 sm:py-24">
           <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div><p className="eyebrow text-primary">THE APPROACH</p><h2 className="mt-3 max-w-lg text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">Every priority needs<br className="hidden sm:block" /> a visible reason.</h2></div>
-            <p className="max-w-md text-base leading-7 text-muted-foreground">Our target is a historical replay of real observations, with enough context for an engineer to understand what a signal means.</p>
+            <p className="max-w-md text-base leading-7 text-muted-foreground">Explore historical observations with their original footprints, missing values and source quality. Inspection rankings remain conditional on finer evidence.</p>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
             {workflow.map(({ icon: Icon, title, text }) => (

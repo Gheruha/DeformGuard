@@ -10,9 +10,12 @@ measurement quality before deciding on a field visit.
 
 The Next.js website and pilot catalog are live. A reviewed regional historical
 archive is now published in Supabase: nine native cells, 356 dates, and 3,204
-records. This branch adds its read API. The deployed frontend still shows the
-earlier empty state; map/chart integration and deployment are next. The archive
-does not support road-level rankings or safety assessments.
+records. The live archive explorer connects native cell footprints to dated charts,
+exact-value tables, quality fields and source attribution. The archive does not
+support road-level rankings or safety assessments. This branch adds historical
+cutoff selection and traceable CSV/printable
+briefing downloads; see [feature 007](docs/features/007-evidence-export.md) for
+checks and the deployment record for the current hosted version.
 
 ## Stack and repository
 
@@ -65,30 +68,32 @@ project on 9 December 2026. For a new environment, follow the
 [Supabase setup guide](supabase/README.md); do not rerun an already-applied
 migration against the existing table.
 
-## Test the first feature
+## Test the application
 
 ```bash
 npm run check
 npm run build
 ```
 
-`check` runs linting, TypeScript checking, and the connection, download, release-integrity and observation-query tests.
+`check` runs linting, TypeScript checking, and the connection, download, release-integrity, observation-query, archive-display and evidence-export tests.
 Route types are generated first so the check also works without a prior build.
+Copied generated files such as `.next/types/routes.d 2.ts` are excluded from
+TypeScript; canonical generated files and application code remain checked.
 `build` verifies the production Next.js build. To test that build locally, use
 `npm start` after stopping the dev server on the same port.
 
 Then verify these behaviors in your browser:
 
 1. `/` opens and “Explore the pilot” takes you to `/dashboard`.
-2. The dashboard identifies Umka and State Road 26. With valid configuration,
-   the setup panel says “Catalog connected.”
-3. “Insufficient data,” unavailable observation dates, and “Not assessed”
-   priorities remain visible even when the catalog is connected.
-4. “Refresh connection” updates the connection state. Check narrow/mobile widths
-   and keyboard navigation as well as a desktop window.
+2. The dashboard identifies Umka and State Road 26, with nine native cells and
+   a historical acquisition window of 2016–2024.
+3. Select Cell 05: expect 347 available values and nine missing values. Use the
+   map, cell buttons and dropdown; the chart title and quality must follow.
+4. Open Table, page through dates, and return to Chart. Missing values remain
+   missing and zero remains a valid observation. See [feature 006](docs/features/006-map-history.md).
 5. In a separate local environment, unset both Supabase values and restart:
-   the page remains usable with “Awaiting connection.” An invalid key produces
-   “Connection unavailable,” never fabricated data.
+   the page remains usable with an explicit unavailable archive state. An invalid
+   key must never produce fabricated data.
 6. Switch the header theme between Light, Dark, and System. Confirm the choice
    persists across pages and reloads; System should follow the OS appearance.
    Check keyboard menu navigation and dark-mode readability on a phone-sized
@@ -126,7 +131,7 @@ repeat the browser and HTTP checks against the deployed URL.
 
 The first production deployment is live and its catalog read was verified on
 9 December 2026. It was deployed directly from local source through Vercel;
-automatic Git deployments are not connected yet. See the
+Git integration now runs preview builds for pull requests. See the
 [deployment record](docs/deployment.md) for verified results and the Git handoff.
 
 The build and dev scripts select Webpack explicitly. The initial Turbopack
@@ -136,8 +141,9 @@ Webpack production build passes locally and on Vercel.
 ## Working together
 
 The foundation is committed as `8039dcb` and the plan as `faa5abd`. Observation
-import work is on `feat/observation-import`, based on feasibility commit
-`b5864ec`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
+import is committed as `f7a69dd`. The archive explorer is on `feat/map-history`,
+based on that commit. Evidence export work is on `feat/evidence-export`, based
+on the map/history deployment fix `da15e23`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 branch conventions, commit guidance, and the feature-documentation checklist.
 Implementation notes:
 
@@ -146,6 +152,8 @@ Implementation notes:
 - [003: Dark mode and UI refinement](docs/features/003-theme-and-ui.md)
 - [004: Reproducible Umka data acquisition](docs/features/004-data-feasibility.md)
 - [005: Validated import and observation API](docs/features/005-observation-import.md)
+- [006: Native-cell map and displacement history](docs/features/006-map-history.md)
+- [007: Historical cutoffs and evidence exports](docs/features/007-evidence-export.md)
 - [Architecture and repository assessment](docs/architecture.md)
 - [Next milestones](docs/roadmap.md)
 - [Research: problem, sources, and scientific limits](docs/research/problem-and-data.md)

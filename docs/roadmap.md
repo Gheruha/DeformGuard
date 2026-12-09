@@ -15,29 +15,26 @@ themes. Its Supabase pilot catalog connection, public read permissions, health
 endpoints, tests, and deployed behaviour have been verified. The foundation is
 committed as `8039dcb` on `feat/project-foundation`.
 
-No scientific observations, live map, displacement chart, inspection rankings,
-or ML model have been delivered. The catalog connection is not measurement
-availability. The existing Python server remains an unused contract skeleton.
+The source feasibility and reviewed import are complete. Supabase now holds
+nine native regional cells and 3,204 dated records, preserving 90 missing values.
+The map/history explorer connects those observations to their footprints,
+quality fields, exact dates and attribution. See features 004–006. The existing
+Python server remains an unused contract skeleton.
 
-## Next: source feasibility, then a real evidence view
+## Next: demo delivery
 
-1. **`feat/data-feasibility`:** spend at most two focused hours locating and
-   inspecting the smallest usable real product. Record access, licence,
-   coordinates, dates, native sampling, units/sign/reference, quality, and a
-   checksum. A footprint or quicklook does not count as a usable time series.
-2. **`feat/observation-import`:** normalize accepted observations and provenance,
-   validate in staging, and publish an immutable dataset without exposing public
-   writes or replacing the last good release on failure.
-3. **`feat/map-history`:** show actual native points/cells and an accessible
-   selection table linked to dated displacement values and quality information.
-4. **`feat/evidence-export`:** add a retrospective date selection and traceable
-   briefing/CSV export, subject to source terms.
-5. **`feat/inspection-baseline`, conditional:** add robust trends and explainable
+Completed branches: `feat/data-feasibility`, `feat/observation-import`, and
+`feat/map-history`. Historical cutoff filtering and CSV/printable briefing
+exports are implemented on `feat/evidence-export` (awaiting commit and preview).
+
+1. **`feat/inspection-baseline`, deferred:** add robust trends and explainable
    screening only if spatial support, temporal coverage, and calibration pass.
-6. **`chore/demo-release`:** verify the complete hosted flow, document limits,
+2. **`chore/demo-release`:** verify the complete hosted flow, document limits,
    prepare the short video, pitch content, SWOT/PESTEL, and business canvas.
 
-These are planned branches, not completed features. Estimates, dependencies,
+The regional archive does not pass the asset-attribution/calibration gate, so
+rankings remain deferred. Demo release preparation is the next active step.
+These remaining branches are planned, not completed features. Estimates, dependencies,
 commit messages, and acceptance tests are in the detailed plan.
 
 ## Scope decisions driven by research
@@ -47,12 +44,11 @@ intersects the search region but is marked private and has a resolution value
 that still needs product-level interpretation. The public CEDA processed release
 is 1 km resolution. Neither catalogue coverage nor a coarse regional cell
 justifies short road-section/building rankings. A finer LiCSAR route requires
-its own access, inversion, and quality checks. No reusable processed Umka sample
-has yet passed those checks.
+its own access, inversion, and quality checks. The CEDA archive sample passed the review for regional historical display;
+it does not pass a road-section measurement or ranking gate.
 
-The target remains local inspection evidence. The immediate release can instead
-be a regional historical evidence explorer if that is what the acquired data
-supports. Unsupported assets remain unassessed. If no real Umka series passes,
+The target remains local inspection evidence. The immediate release is a regional historical evidence explorer, matching
+the acquired data’s native support. Unsupported assets remain unassessed. If no real Umka series passes,
 show the acquisition limitation; any separate example retains its actual
 geography and never substitutes fictional Umka observations.
 
