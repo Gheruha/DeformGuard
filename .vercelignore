@@ -1,0 +1,8 @@
+server/
+supabase/
+docs/
+tests/
+.git/
+.env*
+README.md
+CONTRIBUTING.md
