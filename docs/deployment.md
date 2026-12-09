@@ -1,4 +1,4 @@
-# First production deployment
+# Deployment record
 
 Verified on 9 December 2026.
 
@@ -71,8 +71,34 @@ matches it. The initial migration is already applied to the current project.
 Do not rerun its SQL or reset that database to test an error screen. New schema
 changes should get new migration files.
 
+## Archive explorer update — 9 December 2026
+
+The `feat/map-history` source snapshot builds on observation-import commit
+`f7a69dd`; feature 006 changes are not committed yet. It adds the native-cell map,
+historical chart, exact-value table, provider quality and attribution, together
+with feature 005's read API. Deployment uses the existing production environment
+and Supabase public read permissions. No new migration or secret is involved.
+
+Production deployment `dpl_MxyFUAHNnXQPqgLG6KmhTw9KSZcU` reached `READY`
+and is served at https://deformguard.vercel.app. The Node 24 build took about
+54 seconds. This is a source snapshot using the
+[Vercel deployment API](https://vercel.com/docs/rest-api/deployments/create-a-new-deployment),
+not a Git-triggered build.
+
+Verified after deployment:
+
+- Home, dashboard, health, readiness, catalog and selected history returned 200.
+- The catalog returned nine cells. Cell 05 returned all 356 dates and nine nulls.
+- Readiness confirmed the catalog and archive are available; API responses use
+  `Cache-Control: no-store`.
+- The public browser rendered the map and exact-value table, and keyboard
+  dropdown/tab controls changed selection and view correctly.
+- No browser warnings/errors were observed. The deployment's runtime error/fatal
+  log query over the last 15 minutes returned no matching records.
+
 ## Current limit
 
-This verifies web hosting and catalog persistence, not scientific monitoring.
-There are no imported radar observations, map layers, rankings, user accounts,
-or operational alerts yet. The Python server was preserved without changes.
+This is a regional historical archive, not live monitoring or an asset safety
+assessment. Road rankings, user accounts, operational alerts and evidence export
+are not implemented. Basemap availability depends on OpenStreetMap; archive
+reads depend on Supabase. The Python server remains unchanged and unused.
