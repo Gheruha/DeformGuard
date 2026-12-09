@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
-    "check": "npm run lint && npm run typecheck && npm test"
+    "check": "npm run lint && npm run typecheck && npm test",
+    "data:import": "node --env-file-if-exists=.env.local --import tsx scripts/data/import.ts"
   },
   "dependencies": {
     "@radix-ui/react-slot": "1.5.3",

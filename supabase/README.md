@@ -73,3 +73,27 @@ criteria and the next data milestone. Background references:
 and [local migrations](https://supabase.com/docs/guides/local-development/database-migrations).
 The [CLI v3 change](https://supabase.com/changelog/supabase-cli-v3) explains the
 local target default and explicit selection of hosted projects.
+
+## Regional observation archive (feature 005)
+
+Migration `20261209162947_create_observation_datasets.sql` was applied to the
+hosted DeformGuard project on 9 December 2026. It adds `observation_datasets`,
+`measurement_cells`, and `displacement_observations`, plus restricted import
+and publish functions. The reviewed nine-cell release is published. Apply both
+migrations in order only when creating a fresh environment.
+
+Public SELECT policies require a published dataset and an eligible cell.
+Anonymous and authenticated roles have no write or import/publish permissions.
+Trusted imports are atomic and idempotent; publication requires a matching
+source review and content checksum. The website continues using its public key.
+
+Run all schema/permission tests without touching the hosted database:
+
+```bash
+PG_BIN=/opt/homebrew/opt/postgresql@16/bin bash scripts/test-database.sh
+```
+
+Adjust `PG_BIN` to your PostgreSQL installation, or put `pg_config` on PATH.
+The script creates and removes its own socket-only instance. Its fixtures never
+leave that disposable database. See [feature 005](../docs/features/005-observation-import.md)
+for the source review, reproducible import, API behavior and verified counts.

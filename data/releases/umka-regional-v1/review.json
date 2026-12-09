@@ -1,0 +1,25 @@
+{
+  "status": "approved_regional_archive",
+  "dataset_id": "umka-regional-6a65255ab4511e1f5ce6",
+  "source_sample_sha256": "6a6e58c548a9beb41ae92647ee93601493e3e7a5758f3687f6ed30bdf258f813",
+  "mask_sha256": "73eb3281c6365277eb49f2c7b8861d88dc451ad7f071d980d972757cd0c9d245",
+  "blockers": [],
+  "reviewed_on": "2026-12-09",
+  "scope": "Historical native-cell archive display only",
+  "conventions": "LiCSBAS 1.17 defines cum in millimetres, positive toward the satellite. Retain the archived cum variable and its 161:162/132:133 reference unchanged. The paper describes corrected interferograms before inversion, followed by separate filtering and plate adjustment for velocity products. Do not subtract the stored correction arrays or substitute companion velocities.",
+  "limitations": "Provider-derived regional estimates, not independently validated ground measurements. The original unfiltered archive retains residual noise and network assumptions. No road-level attribution, vertical-motion claim, anomaly alert, or safety judgement is approved.",
+  "evidence": {
+    "units_sign_reference": "https://github.com/comet-licsar/LiCSBAS/blob/12d29e67d796fbe8113d4ddd57c8ec283cd1cb75/bin/LiCSBAS13_sb_inv.py",
+    "processing_methods": "https://doi.org/10.1016/j.rse.2026.115320",
+    "methods_sections": [
+      "4.2",
+      "4.3",
+      "4.4"
+    ],
+    "mask_geometry": "Companion vel.mskd.geo.tif: EPSG:4326, RasterPixelIsArea, NaN nodata; centers agree with HDF5 grid; all nine sample cells finite",
+    "mask_role": "Eligibility only; the masked velocity values differ from HDF5 velocities and are not imported",
+    "licence": "https://catalogue.ceda.ac.uk/uuid/5c8a8297aed24118b23440f6742b860e/"
+  },
+  "content_sha256": "9bb794d6189439b2637053e35f7c97ae0620ca0b5fa10eae765ac52a7473cfe3",
+  "release_file_sha256": "59bec1a95de40bffd4ff64499adc70d8690e35506c8057bebb05d7e82c7a2685"
+}
