@@ -3,6 +3,12 @@ import test from "node:test";
 import { historySummary, readHistoryResponse, dateLabel, type ArchiveSummary } from "../lib/archive-view";
 const dataset: ArchiveSummary = { id: "sample", firstDate: "2020-01-01", lastDate: "2020-04-06", epochs: 3, source: "", reference: "", attribution: "", frame: "" };
 const rows = [{ observed_on: "2020-01-01", displacement_mm: 0 }, { observed_on: "2020-01-13", displacement_mm: null }, { observed_on: "2020-04-06", displacement_mm: -2.5 }];
+test("date labels support database timestamps and archive dates in UTC", () => {
+  assert.equal(dateLabel("2026-12-11T12:54:50.123456+00:00"), "11 Dec 2026");
+  assert.equal(dateLabel("2026-12-11T00:30:00+02:00"), "10 Dec 2026");
+  assert.equal(dateLabel("2024-02-27"), "27 Feb 2024");
+  assert.equal(dateLabel(Date.parse("2024-02-27T23:59:59Z")), "27 Feb 2024");
+});
 test("chart points retain zero, real elapsed time and missing-value counts", () => {
   const summary = historySummary(rows);
   assert.equal(summary.valid, 2);

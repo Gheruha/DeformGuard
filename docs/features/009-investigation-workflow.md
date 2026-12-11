@@ -99,8 +99,8 @@ These Auth dashboard settings are not managed by the SQL migrations. Their
 current redirect allowlist and SMTP delivery have not been verified. Public
 Auth settings confirm email enabled, signup enabled and confirmation required.
 No account existed at implementation start. A follow-up check on 11 December
-confirmed one account with email confirmation complete. The test browser has no
-active session, so authenticated browser acceptance still requires user sign-in.
+confirmed one account with email confirmation complete. The user signed in for
+the authenticated acceptance checks below; verification ended with sign-out.
 No credentials have been created or requested in chat.
 Default Supabase mail delivery has restrictions/rate limits; configure
 custom SMTP before broader public signup. Do not disable confirmation as a fix.
@@ -130,7 +130,8 @@ loaded and a Cell 05 case is captured by the real trigger. Its JSON passes throu
 the application's reader, trend calculation and both exporters: 31 observations,
 zero missing, approximately −16.10529 mm/year for the trailing year.
 
-Lint, TypeScript and all 29 application tests pass. A clean Node 24 production
+Lint, TypeScript and all 30 application tests pass, including the timestamp-display
+regression found during browser acceptance. A clean Node 24 production
 build passed from a temporary copy filtered by `.vercelignore`, without local
 environment files or existing build output.
 
@@ -148,23 +149,48 @@ Create investigation → in-place sign-in flow. The archive initially timed out,
 then recovered with Refresh connection; real Cell 05 values returned. No browser
 warnings/errors were recorded during those checks.
 
-**Pending authenticated acceptance** after signing in to the test browser:
+**Authenticated browser acceptance — 11 December 2026**
 
-1. Sign in, open Cell 05 with trailing year and create a case with a question.
-2. Refresh the case URL, then reopen it from Cases. Expect the same fields,
-   31 values, zero missing and −16.11 mm/year.
-3. Edit the note and move to Needs review. Save: revision increases.
-4. Follow-up planned without an action and Closed without an explanation must
-   fail. Supply each required field and verify successful transitions.
-5. Open two tabs at the same revision. Save the first, then the second: the second
-   must preserve its edits and report a conflict, not overwrite the first.
-6. Download both formats; check saved status/question/action/revision/source.
-   Test the HTML's print pagination. No browser download completion is claimed
-   until this check succeeds.
-7. Sign out: private case content disappears. A different account must not read
-   or modify that case, even with its URL. Verify confirmation and recovery email
-   redirects on the actual deployed origin.
-8. Check the authenticated editor and list in both themes and on mobile.
+Tested the local app at `http://localhost:3011` against the hosted database using
+the user's signed-in session. Created one labelled case, **Demo verification ·
+Cell 05** (`cda16ede-113a-4623-b81b-f2a0f7e825c2`), and left it at **Needs review,
+revision 5**. Its notes identify it as an acceptance test, not a field assessment.
+
+- Created from Cell 05, trailing year; refreshed the URL and reopened from Cases.
+  The question, note, 31 finite values, zero missing and −16.11 mm/year persisted.
+- Saved an edited note and Needs review status. Follow-up planned without an
+  action and Closed without an explanation were rejected; valid transitions
+  succeeded. Reopened the closed case as Needs review.
+- Opened two tabs at revision 4. The first saved revision 5; the stale tab's save
+  was rejected with a conflict message and its draft remained intact. Reloading
+  required confirmation before discarding the test draft. A database read of the
+  labelled case confirmed the stale text did not overwrite the saved note.
+- Unsaved edits disabled both exports. Each export control prepared a download
+  without browser errors. Separately ran the actual saved database row through
+  the application's CSV and HTML exporters and checked revision 5, status,
+  question, action, note, 31 observations and the calculated trend.
+- Checked the editor, saved observations and case list in light/dark mode at
+  390px. No horizontal page overflow; evidence-table pagination reached all 31
+  dates. Restored dark mode and the normal viewport after testing.
+- Sign-out immediately removed private content. Reloading the direct case URL
+  still showed the sign-in gate. No console warnings/errors were recorded.
+
+Browser acceptance exposed `Invalid Date` in the list update date and evidence
+capture date. The shared formatter appended midnight to full database timestamps.
+It now appends midnight only to date-only inputs, preserving timestamp offsets
+and UTC display. Rechecked both affected screens; regression tests cover database
+timestamps, offset boundaries, archive dates and numeric chart timestamps.
+
+**Remaining release checks**
+
+1. In a normal browser, download Case CSV and Case briefing, open both files and
+   inspect the HTML's print pagination. The test browser did not expose saved
+   download files and its URL policy blocked opening the separately generated
+   local HTML. Download completion and printed layout remain unverified.
+2. Verify confirmation/recovery email redirects on the actual deployed origin.
+3. Optional second-account browser check: another account must not access the
+   test case by URL. Owner isolation is already covered by the database suite;
+   no second real account was created for this browser session.
 
 ## Release status — 11 December 2026
 
@@ -172,7 +198,8 @@ Commit `f36854c447411f09a9def33540c81b9dfc76746d` is pushed on
 `feat/investigation-workflow`. Vercel reports its
 [preview deployment](https://deformguard-2m0okv9nn-gheruhas-projects.vercel.app)
 as **READY** (`dpl_4YNB6KxhK1RSzYRHhxqFRMqQNBiB`). This confirms the hosted
-build succeeded; it does not replace authenticated browser acceptance.
+build succeeded. The authenticated checks above exercised the local app and
+hosted database. The timestamp fix is a follow-up change requiring a new preview.
 
 Production at `https://deformguard.vercel.app` still serves commit `6f2811c`
 on `master`, containing regional comparison but not the saved-case feature.

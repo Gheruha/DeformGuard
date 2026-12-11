@@ -11,7 +11,7 @@ export type ArchiveSummary = {
   };
 };
 
-export const dateLabel = (value: string | number) => new Date(typeof value === "string" ? `${value}T00:00:00Z` : value)
+export const dateLabel = (value: string | number) => new Date(typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value)
   .toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 export function historySummary(observations: ArchiveObservation[]) {
