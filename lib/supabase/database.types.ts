@@ -44,6 +44,72 @@ export type Database = {
           },
         ]
       }
+      investigations: {
+        Row: {
+          analyst_note: string
+          cell_id: string
+          closure_note: string
+          created_at: string
+          cutoff: string
+          dataset_id: string
+          evidence: NonNullable<Json>
+          id: string
+          next_action: string
+          owner_id: string
+          question: string
+          revision: number
+          status: string
+          title: string
+          updated_at: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          analyst_note?: string
+          cell_id: string
+          closure_note?: string
+          created_at?: string
+          cutoff: string
+          dataset_id: string
+          evidence: NonNullable<Json>
+          id?: string
+          next_action?: string
+          owner_id?: string
+          question: string
+          revision?: number
+          status?: string
+          title: string
+          updated_at?: string
+          window_start: string
+        }
+        Update: {
+          analyst_note?: string
+          cell_id?: string
+          closure_note?: string
+          created_at?: string
+          cutoff?: string
+          dataset_id?: string
+          evidence?: NonNullable<Json>
+          id?: string
+          next_action?: string
+          owner_id?: string
+          question?: string
+          revision?: number
+          status?: string
+          title?: string
+          updated_at?: string
+          window_start?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "investigations_dataset_id_cell_id_fkey"
+            columns: ["dataset_id", "cell_id"]
+            isOneToOne: false
+            referencedRelation: "measurement_cells"
+            referencedColumns: ["dataset_id", "cell_id"]
+          },
+        ]
+      }
       measurement_cells: {
         Row: {
           cell_id: string

@@ -13,7 +13,7 @@ export function SiteHeader({ dashboard = false }: { dashboard?: boolean }) {
           <span>Deform<span className="text-primary">Guard</span></span>
         </Link>
         <nav aria-label="Main navigation" className="flex items-center gap-1.5 sm:gap-5">
-          <Link href="/#approach" className="nav-link hidden sm:inline-flex">Our approach</Link>
+          <Link href="/investigations" className="nav-link text-xs sm:text-sm">Cases</Link>
           {dashboard ? (
             <Button asChild variant="ghost" className="rounded-full px-3"><Link href="/"><span className="sm:hidden">Overview</span><span className="hidden sm:inline">Project overview</span></Link></Button>
           ) : (

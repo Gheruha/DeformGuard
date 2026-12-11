@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
+import { AnalystProvider } from "@/components/investigations/auth-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,10 +12,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
-        <ThemeProvider>
+        <ThemeProvider><AnalystProvider>
           <a href="#main-content" className="skip-link">Skip to content</a>
           {children}
-        </ThemeProvider>
+        </AnalystProvider></ThemeProvider>
       </body>
     </html>
   );
