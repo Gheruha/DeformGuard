@@ -1,6 +1,49 @@
 # Deployment record
 
-Verified on 9 December 2026.
+## Pending account release — 11 December 2026
+
+`feat/pilot-accounts` adds login-gated pilot pages/APIs, My reports and a protected
+November 2026 research preview. Code is local and uncommitted at this checkpoint.
+The new migration has passed isolated PostgreSQL tests but is not applied to the
+hosted database. Deploy the application before applying the migration; the prior
+application reads observations anonymously. See [feature 013](features/013-pilot-accounts.md).
+Supabase Site URL and the specific production/local callback entries have been
+saved. Email delivery and a real signed-in session still need acceptance testing.
+The current checker defaults to signed-out access tests; the historical 15-check
+run below used the previous public-access contract.
+
+## Previously verified release — 11 December 2026
+
+Production at `https://deformguard.vercel.app` is READY at merge commit
+`2804299c1713cdc2931057d19a341b7c7a2f6977` (PR #8), deployment
+`dpl_5E9uexnVcNK64aEFWM1KD4ShMfcR`. This includes private saved investigations
+and timestamp fix `b7d340b`. Its preceding preview
+`dpl_5t4niL6u8my3hNAikp7x5fc1VKu2` also reached READY.
+
+The new `npm run demo:check -- --url https://deformguard.vercel.app` passed all
+15 checks: public home/archive/Cases routes, health, readiness, reviewed catalog
+and all nine histories. It verified 3,204 dated records and 90 missing values
+against the approved release, with a `1e-10` mm JSON serialization tolerance for
+nonzero finite values. Dates, zeros and missing values match exactly.
+The same checker passed against `http://localhost:3011`.
+
+One earlier production check encountered network timeouts; it correctly failed.
+A subsequent explicit rerun passed. The successful production run's individual
+checks took approximately 232–1,046 ms, measured from the developer machine.
+These are HTTP timings for one run, not browser rendering benchmarks or an SLA.
+
+For `chore/demo-release`, lint, TypeScript and all **34 tests** pass. A clean
+Node 24 production build passed from a temporary source copy, excluding local
+environment files, previous build output and the `.vercelignore` root exclusions,
+while reusing installed dependencies. No database or application UI change is
+part of this branch. See [feature 010](features/010-demo-release.md).
+
+The signed-in workflow was browser-tested locally against the hosted database
+as recorded in [feature 009](features/009-investigation-workflow.md). Public HTTP
+checks do not verify production account email redirects, private writes, actual
+download completion or printed pagination. Those remain final rehearsal tasks.
+
+## Historical foundation record — 9 December 2026
 
 - Website: https://deformguard.vercel.app
 - Workspace: https://deformguard.vercel.app/dashboard
@@ -126,9 +169,10 @@ git push origin feat/map-history
 Expect the new Vercel check to pass TypeScript and reach `READY`; open its preview
 dashboard afterward. Retrying the old commit does not include this fix.
 
-## Current limit
+## Current limits
 
 This is a regional historical archive, not live monitoring or an asset safety
-assessment. Road rankings, user accounts, operational alerts and evidence export
-are not implemented. Basemap availability depends on OpenStreetMap; archive
+assessment. Road rankings, validated prediction, operational alerts and shared
+team cases are not implemented. Private accounts, saved investigations, regional
+comparison and evidence exports are implemented. Basemap availability depends on OpenStreetMap; archive
 reads depend on Supabase. The Python server remains unchanged and unused.

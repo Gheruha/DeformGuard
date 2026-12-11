@@ -1,6 +1,7 @@
 "use client";
 
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { type SupabaseClient } from "@supabase/supabase-js";
+import { createBrowserClient } from "@supabase/ssr";
 import { validConfig } from "@/lib/pilot-query";
 import type { Database } from "./database.types";
 import type { CaseFields, CaseInsert, Investigation } from "@/lib/investigations";
@@ -13,8 +14,7 @@ export function browserDatabase() {
   if (client) return client;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "", key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
   if (!validConfig(url, key)) return null;
-  client = createClient<CaseDatabase>(url, key, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+  client = createBrowserClient<CaseDatabase>(url, key, {
     global: { fetch: (input, init) => fetch(input, { ...init, cache: "no-store", signal: AbortSignal.any([...(init?.signal ? [init.signal] : []), AbortSignal.timeout(15000)]) }) },
   });
   return client;

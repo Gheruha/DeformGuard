@@ -23,16 +23,16 @@ scientific-model changes into the same review.
 
 ## Current baseline and next commits
 
-The foundation is committed as `8039dcb` with message
-`feat(web): add themed Next.js pilot workspace with Supabase status`.
-Do not rewrite that commit merely to split the earlier proposed file groups.
-The research/plan branch is `docs/research-plan`; its suggested commit is
-`docs: define evidence-based product and delivery plan`.
-
-Future feature branches, commit messages, dependencies, and acceptance criteria
-are in [the implementation plan](docs/implementation-plan.md). The next one is
-`feat/data-feasibility`. Until the foundation reaches `master`, base dependent
-work on the current foundation and document any stacked PR relationship.
+Production `master` includes saved investigations and their timestamp fix at
+merge `2804299`. Demo preparation is committed as `695fbfc` on
+`chore/demo-release`. LiCSAR availability is committed as `c3c2b77`.
+The raw Sentinel-1 trial is committed as `9741c85`. The account feature is on
+`feat/pilot-accounts`, based on that commit, with suggested commit
+`feat(auth): protect the pilot and add account reports`. Follow
+[feature 013](docs/features/013-pilot-accounts.md) for its staged deployment and
+account verification; the database restriction follows the web deployment.
+See [the roadmap](docs/roadmap.md) for current status; the earlier implementation
+plan records the research decisions and original sequencing.
 
 Use `git diff --cached` before each commit. Stage named files or directories so
 local environment files, deployment state, and unrelated work are not included.
@@ -49,6 +49,7 @@ From the repository root, using Node 24:
 npm ci
 npm run check
 npm run build
+npm run demo:check -- --url https://deformguard.vercel.app
 git diff --check
 ```
 
@@ -79,8 +80,10 @@ verification, and documentation agree.
 ## Data and access
 
 Keep secrets in ignored local environment files or platform environment settings.
-The website's public Supabase key has read access only to the pilot catalog.
-Private tables will need separate access rules.
+The website's public Supabase key allows reads of the published catalog and
+archive. Signed-in users can access only their own cases through row-level
+security and restricted column grants. Privileged import credentials remain
+outside the application.
 
 Do not add synthetic measurements to a screen labelled as a real observation.
 Any future demo fixture must have a visible source/mode label. A missing or

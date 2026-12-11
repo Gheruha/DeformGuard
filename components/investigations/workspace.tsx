@@ -20,7 +20,7 @@ export function InvestigationWorkspace({id}:{id?:string}) {
   if(recovery) return <Card><CardContent><PasswordRecovery /></CardContent></Card>;
   if(!user) return <Card className="py-8"><CardContent><AuthPanel /></CardContent></Card>;
   return <div key={user.id}>
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-sm"><p className="break-all text-muted-foreground">Private to {user.email ?? "your account"}</p><Button variant="ghost" onClick={async()=>{try{const result=await browserDatabase()!.auth.signOut({scope:"local"});if(result.error)throw result.error;}catch{setError("Could not sign out. Please try again.");}}}><LogOut aria-hidden="true" />Sign out</Button></div>
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-sm"><p className="break-all text-muted-foreground">Private to {user.email ?? "your account"}</p><Button variant="ghost" onClick={async()=>{try{const result=await browserDatabase()!.auth.signOut({scope:"local"});if(result.error)throw result.error;window.location.replace("/");}catch{setError("Could not sign out. Please try again.");}}}><LogOut aria-hidden="true" />Sign out</Button></div>
     {error ? <p role="alert" className="mb-4 text-sm">{error}</p> : null}
     {id ? <CaseDetail key={`${user.id}:${id}`} id={id} owner={user.id} /> : <CaseList owner={user.id} />}
   </div>;

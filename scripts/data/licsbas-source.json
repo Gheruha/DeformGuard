@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/comet-licsar/LiCSBAS",
+  "commit": "7976736b90840463d67a47091e82e1a7e643820a",
+  "inspected_on": "2026-12-11",
+  "code_licence": "GPL-3.0-or-later; inspect upstream LICENSE before redistribution",
+  "data_licence": "Separate from code: LiCSAR derived products require provider attribution and applicable source terms",
+  "status": "source_inspected_not_executed",
+  "reason": "Neither portal frame covering the Umka search point has interferograms in the requested recent window.",
+  "upstream_download_step": "bin/LiCSBAS01_get_geotiff.py",
+  "notes": [
+    "The downloader consumes phase and coherence rasters; a directory listing is not a displacement time series.",
+    "Fresh availability only permits a processing trial, not automatic publication.",
+    "No processing dependency environment has been installed because recent input data are unavailable.",
+    "Do not combine the descending frame with the published ascending history."
+  ]
+}

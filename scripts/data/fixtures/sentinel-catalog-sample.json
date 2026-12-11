@@ -1,0 +1,203 @@
+{
+  "source": "Two selected public catalog records, reduced to tested fields; not displacement data",
+  "asf": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": {
+          "coordinates": [
+            [
+              [
+                18.716013,
+                43.184021
+              ],
+              [
+                21.891073,
+                43.587654
+              ],
+              [
+                21.53933,
+                45.20422
+              ],
+              [
+                18.273176,
+                44.800503
+              ],
+              [
+                18.716013,
+                43.184021
+              ]
+            ]
+          ],
+          "type": "Polygon"
+        },
+        "properties": {
+          "processingLevel": "SLC",
+          "beamModeType": "IW",
+          "polarization": "VV+VH",
+          "startTime": "2026-11-20T16:32:39Z",
+          "sceneName": "S1C_IW_SLC__1SDV_20261120T163239_20261120T163306_010423_014D4A_03BE",
+          "platform": "Sentinel-1C",
+          "flightDirection": "ASCENDING",
+          "pathNumber": 175,
+          "bytes": 4819668425,
+          "url": "https://datapool.asf.alaska.edu/SLC/SC/S1C_IW_SLC__1SDV_20261120T163239_20261120T163306_010423_014D4A_03BE.zip",
+          "md5sum": "c180a242ec726455983236f1eedb1589"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "coordinates": [
+            [
+              [
+                18.717594,
+                43.183994
+              ],
+              [
+                21.89242,
+                43.587547
+              ],
+              [
+                21.54067,
+                45.204372
+              ],
+              [
+                18.274748,
+                44.800735
+              ],
+              [
+                18.717594,
+                43.183994
+              ]
+            ]
+          ],
+          "type": "Polygon"
+        },
+        "properties": {
+          "processingLevel": "SLC",
+          "beamModeType": "IW",
+          "polarization": "VV+VH",
+          "startTime": "2026-11-08T16:32:39Z",
+          "sceneName": "S1C_IW_SLC__1SDV_20261108T163239_20261108T163306_010248_014779_9115",
+          "platform": "Sentinel-1C",
+          "flightDirection": "ASCENDING",
+          "pathNumber": 175,
+          "bytes": 4688501304,
+          "url": "https://datapool.asf.alaska.edu/SLC/SC/S1C_IW_SLC__1SDV_20261108T163239_20261108T163306_010248_014779_9115.zip",
+          "md5sum": "4d7e9144ccef04ea2c12254a4e14eb45"
+        }
+      }
+    ]
+  },
+  "cdse": {
+    "@odata.count": 2,
+    "value": [
+      {
+        "Id": "48287819-babc-4e6d-9948-94951b5e1b6b",
+        "Name": "S1A-SLC-20261120T163259-374002-IW2-VV-085322",
+        "ContentDate": {
+          "Start": "2026-11-20T16:32:59.695728Z",
+          "End": "2026-11-20T16:33:00.736629Z"
+        },
+        "GeoFootprint": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                19.491671,
+                44.494652
+              ],
+              [
+                20.071562,
+                44.565989
+              ],
+              [
+                20.619812,
+                44.630455
+              ],
+              [
+                20.574264,
+                44.822778
+              ],
+              [
+                20.025182,
+                44.754113
+              ],
+              [
+                19.444434,
+                44.678565
+              ],
+              [
+                19.491671,
+                44.494652
+              ]
+            ]
+          ]
+        },
+        "ParentProductName": "S1C_IW_SLC__1SDV_20261120T163239_20261120T163306_010423_014D4A_03BE.SAFE",
+        "BurstId": 374002,
+        "ParentProductType": "IW_SLC__1S",
+        "SwathIdentifier": "IW2",
+        "RelativeOrbitNumber": 175,
+        "OrbitDirection": "ASCENDING",
+        "PlatformSerialIdentifier": "C",
+        "PolarisationChannels": "VV",
+        "OperationalMode": "IW"
+      },
+      {
+        "Id": "d95e9c09-3f48-4fa1-b7e1-dd7fb26d9edc",
+        "Name": "S1A-SLC-20261108T163259-374002-IW2-VV-083833",
+        "ContentDate": {
+          "Start": "2026-11-08T16:32:59.872943Z",
+          "End": "2026-11-08T16:33:00.913844Z"
+        },
+        "GeoFootprint": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                19.491671,
+                44.494652
+              ],
+              [
+                20.071562,
+                44.565989
+              ],
+              [
+                20.619812,
+                44.630455
+              ],
+              [
+                20.574264,
+                44.822778
+              ],
+              [
+                20.025182,
+                44.754113
+              ],
+              [
+                19.444434,
+                44.678565
+              ],
+              [
+                19.491671,
+                44.494652
+              ]
+            ]
+          ]
+        },
+        "ParentProductName": "S1C_IW_SLC__1SDV_20261108T163239_20261108T163306_010248_014779_9115.SAFE",
+        "BurstId": 374002,
+        "ParentProductType": "IW_SLC__1S",
+        "SwathIdentifier": "IW2",
+        "RelativeOrbitNumber": 175,
+        "OrbitDirection": "ASCENDING",
+        "PlatformSerialIdentifier": "C",
+        "PolarisationChannels": "VV",
+        "OperationalMode": "IW"
+      }
+    ]
+  }
+}

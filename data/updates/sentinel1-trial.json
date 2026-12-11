@@ -1,0 +1,172 @@
+{
+  "as_of": "2026-12-11",
+  "status": "prepared_not_submitted",
+  "accepted_for_publication": false,
+  "purpose": "Single-pair processing trial, not displacement time series",
+  "baseline_policy": "Keep the reviewed 2016\u20132024 release unchanged; new results require separate review",
+  "relative_orbit": 175,
+  "direction": "ASCENDING",
+  "satellite": "C",
+  "sources": [
+    {
+      "burst": {
+        "id": "d95e9c09-3f48-4fa1-b7e1-dd7fb26d9edc",
+        "burst_id": 374002,
+        "sub_swath": "IW2",
+        "scene": "S1C_IW_SLC__1SDV_20261108T163239_20261108T163306_010248_014779_9115",
+        "date": "2026-11-08",
+        "satellite": "C",
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                19.491671,
+                44.494652
+              ],
+              [
+                20.071562,
+                44.565989
+              ],
+              [
+                20.619812,
+                44.630455
+              ],
+              [
+                20.574264,
+                44.822778
+              ],
+              [
+                20.025182,
+                44.754113
+              ],
+              [
+                19.444434,
+                44.678565
+              ],
+              [
+                19.491671,
+                44.494652
+              ]
+            ]
+          ]
+        }
+      },
+      "slc": {
+        "scene": "S1C_IW_SLC__1SDV_20261108T163239_20261108T163306_010248_014779_9115",
+        "date": "2026-11-08",
+        "start": "2026-11-08T16:32:39Z",
+        "satellite": "C",
+        "relative_orbit": 175,
+        "direction": "ASCENDING",
+        "bytes": 4688501304,
+        "url": "https://datapool.asf.alaska.edu/SLC/SC/S1C_IW_SLC__1SDV_20261108T163239_20261108T163306_010248_014779_9115.zip",
+        "md5": "4d7e9144ccef04ea2c12254a4e14eb45"
+      }
+    },
+    {
+      "burst": {
+        "id": "48287819-babc-4e6d-9948-94951b5e1b6b",
+        "burst_id": 374002,
+        "sub_swath": "IW2",
+        "scene": "S1C_IW_SLC__1SDV_20261120T163239_20261120T163306_010423_014D4A_03BE",
+        "date": "2026-11-20",
+        "satellite": "C",
+        "footprint": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                19.491671,
+                44.494652
+              ],
+              [
+                20.071562,
+                44.565989
+              ],
+              [
+                20.619812,
+                44.630455
+              ],
+              [
+                20.574264,
+                44.822778
+              ],
+              [
+                20.025182,
+                44.754113
+              ],
+              [
+                19.444434,
+                44.678565
+              ],
+              [
+                19.491671,
+                44.494652
+              ]
+            ]
+          ]
+        }
+      },
+      "slc": {
+        "scene": "S1C_IW_SLC__1SDV_20261120T163239_20261120T163306_010423_014D4A_03BE",
+        "date": "2026-11-20",
+        "start": "2026-11-20T16:32:39Z",
+        "satellite": "C",
+        "relative_orbit": 175,
+        "direction": "ASCENDING",
+        "bytes": 4819668425,
+        "url": "https://datapool.asf.alaska.edu/SLC/SC/S1C_IW_SLC__1SDV_20261120T163239_20261120T163306_010423_014D4A_03BE.zip",
+        "md5": "c180a242ec726455983236f1eedb1589"
+      }
+    }
+  ],
+  "orbit_policy": "21-day lead time is a selection heuristic; inspect actual orbit products in processing logs",
+  "runtime": {
+    "cwl_commit": "fda359de4d5349e58266b15b2e1eba483bc114e6",
+    "cwl_url": "https://raw.githubusercontent.com/cloudinsar/s1-workflows/fda359de4d5349e58266b15b2e1eba483bc114e6/cwl/sar_interferogram.cwl",
+    "container_tag": "ghcr.io/cloudinsar/openeo_insar:20261204T2324",
+    "limitation": "Dated upstream container tag is not an immutable digest"
+  },
+  "process_graph": {
+    "interferogram": {
+      "process_id": "run_cwl_to_stac",
+      "arguments": {
+        "cwl": "https://raw.githubusercontent.com/cloudinsar/s1-workflows/fda359de4d5349e58266b15b2e1eba483bc114e6/cwl/sar_interferogram.cwl",
+        "context": {
+          "InSAR_pairs": [
+            [
+              "2026-11-08",
+              "2026-11-20"
+            ]
+          ],
+          "burst_id": 374002,
+          "sub_swath": "IW2",
+          "polarization": "VV",
+          "coherence_window_az": 2,
+          "coherence_window_rg": 10,
+          "n_az_looks": 1,
+          "n_rg_looks": 4,
+          "spatial_extent": null,
+          "temporal_extent": null,
+          "temporal_baseline": null
+        }
+      },
+      "result": true
+    }
+  },
+  "catalog_receipts": [
+    {
+      "url": "https://api.daac.asf.alaska.edu/services/search/param?dataset=SENTINEL-1&processingLevel=SLC&beamMode=IW&polarization=VV%2BVH&intersectsWith=POINT%2820.3+44.67%29&start=2025-01-01T00%3A00%3A00Z&end=2026-12-12T00%3A00%3A00Z&output=geojson&maxResults=2000",
+      "bytes": 556764,
+      "sha256": "0d2a125ceed28e0ae48109cbc05e7f60e66c3908d617d03f79f7533df9bf0283",
+      "retrieved_at_utc": "2026-12-11T14:47:51.344001+00:00"
+    },
+    {
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Bursts?%24filter=OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%2820.3+44.67%29%27%29+and+ContentDate%2FStart+ge+2025-01-01T00%3A00%3A00Z+and+ContentDate%2FStart+lt+2026-12-12T00%3A00%3A00Z+and+ParentProductType+eq+%27IW_SLC__1S%27+and+PolarisationChannels+eq+%27VV%27+and+RelativeOrbitNumber+eq+175&%24orderby=ContentDate%2FStart+desc&%24top=1000&%24count=true",
+      "bytes": 180951,
+      "sha256": "ccce0a127d52fb3c7181228b406577d8883aacb9aade046ccf6b1f0d50b64677",
+      "retrieved_at_utc": "2026-12-11T14:47:56.439946+00:00"
+    }
+  ]
+}

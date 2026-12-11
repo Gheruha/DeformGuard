@@ -68,3 +68,15 @@ test("histories paginate past the Data API default row limit",async()=>{
   });
   assert.equal(result.status,"ready"); assert.equal(pages,2);
 });
+
+test("server observation reads forward the verified user's token", async () => {
+  let requested = false;
+  await queryObservationCatalog({ ...config, accessToken: "verified-test-token" }, async (_input, init) => {
+    requested = true;
+    const headers = new Headers(init?.headers);
+    assert.equal(headers.get("authorization"), "Bearer verified-test-token");
+    assert.equal(headers.get("apikey"), config.publishableKey);
+    return Response.json(null);
+  });
+  assert.equal(requested, true);
+});

@@ -21,6 +21,19 @@ snapshot, editable questions/actions, workflow status and case exports. See
 [feature 009](docs/features/009-investigation-workflow.md) for account setup and
 acceptance checks. The deployment record identifies the current hosted version.
 
+The first recent-update check is implemented on `feat/licsar-update`. The two
+public LiCSAR frames covering the Umka search point still end in February/May
+2024 as checked on 11 December 2026. Run `npm run data:licsar` to refresh the
+availability report; exit code 2 means inputs are blocked or the check failed.
+No recent displacement update has been produced. See
+[feature 011](docs/features/011-licsar-update.md) for the evidence and next data dependency.
+Raw Sentinel-1 SLC imagery is available in 2025–2026. A separate one-pair
+processing trial on `feat/sentinel-raw-update` successfully produced a real
+8–20 November 2026 interferogram. Its raster has been inspected, while scientific
+validation and a displacement time series remain pending; see
+[feature 012](docs/features/012-sentinel-raw-update.md). Run `npm run data:sentinel`
+for the catalog check. This does not publish or extend the historical series.
+
 ## Stack and repository
 
 | Location | Role |
@@ -150,9 +163,13 @@ The foundation is committed as `8039dcb` and the plan as `faa5abd`. Observation
 import is committed as `f7a69dd`. The archive explorer is on `feat/map-history`,
 based on that commit. Evidence export work is on `feat/evidence-export`, based
 on the map/history deployment fix `da15e23` and committed as `28cd239`.
-Regional comparison is committed as `496e1a2`. Saved cases are on
-`feat/investigation-workflow`, based on `496e1a2`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
+Regional comparison is committed as `496e1a2`. Saved cases and the timestamp fix
+are merged into `master` as `2804299`. Demo checks and handover materials are on
+`chore/demo-release`, based on that production merge. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 branch conventions, commit guidance, and the feature-documentation checklist.
+The LiCSAR availability audit is on `feat/licsar-update`, based on demo release
+commit `695fbfc`.
+It is committed as `c3c2b77`; `feat/sentinel-raw-update` starts from that commit.
 Implementation notes:
 
 - [001: Web foundation](docs/features/001-web-foundation.md)
@@ -164,10 +181,24 @@ Implementation notes:
 - [007: Historical cutoffs and evidence exports](docs/features/007-evidence-export.md)
 - [008: Regional trends and investigation notes](docs/features/008-regional-comparison.md)
 - [009: Private saved investigations](docs/features/009-investigation-workflow.md)
+- [010: Demo verification and handover](docs/features/010-demo-release.md)
+- [011: LiCSAR availability and recent-update blocker](docs/features/011-licsar-update.md)
+- [012: Raw Sentinel-1 availability and processing trial](docs/features/012-sentinel-raw-update.md)
+- [013: Pilot accounts, private reports and recent-radar preview](docs/features/013-pilot-accounts.md)
+- [Demo walkthrough and submission checklist](docs/demo/walkthrough.md)
+- [Five-minute pitch](docs/demo/pitch.md)
+- [SWOT, PESTEL and Business Model Canvas](docs/demo/business-model.md)
 - [Architecture and repository assessment](docs/architecture.md)
 - [Next milestones](docs/roadmap.md)
 - [Research: problem, sources, and scientific limits](docs/research/problem-and-data.md)
 - [Build plan: scope, data gates, branches, commits, tests, and demo delivery](docs/implementation-plan.md)
+
+Before a rehearsal, run `npm run demo:check -- --url https://deformguard.vercel.app`.
+On the account-enabled release, this checks public routes and verifies that the
+pilot and its APIs reject signed-out access. `--authenticated` checks all nine
+reviewed histories using a private session cookie from the environment. See
+[feature 013](docs/features/013-pilot-accounts.md) for deployment order, account
+setup and manual acceptance. Exit code 1 means the requested check failed.
 
 The regional release passed the source-convention, mask and geometry review
 for historical archive display. It preserves missing values and the original

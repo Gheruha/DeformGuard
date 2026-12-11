@@ -6,6 +6,9 @@
     "node": "24.x"
   },
   "scripts": {
+    "data:sentinel": "python3 scripts/data/sentinel_catalog.py",
+    "data:licsar": "python3 scripts/data/licsar_probe.py",
+    "demo:check": "node --import tsx scripts/demo/verify.ts",
     "data:probe": "node --import tsx scripts/data/probe.ts",
     "dev": "next dev --webpack",
     "build": "next build --webpack",
@@ -18,6 +21,7 @@
   },
   "dependencies": {
     "@radix-ui/react-slot": "1.5.3",
+    "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.120.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",

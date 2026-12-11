@@ -10,7 +10,8 @@ select public.stage_observation_dataset(${literal(payload)});
 select public.publish_observation_dataset('${payload.id}', ${literal(review)});
 select public.publish_observation_dataset('${payload.id}', ${literal(review)});
 reset role;
-set local role anon;
+set local role authenticated;
+set local request.jwt.claims = '{"sub":"33333333-3333-4333-8333-333333333333","is_anonymous":false}';
 do $$ begin
   if (select count(*) from public.displacement_observations where dataset_id='${payload.id}') <> 3204
     or (select count(*) from public.displacement_observations where dataset_id='${payload.id}' and displacement_mm is null) <> 90 then

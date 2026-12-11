@@ -1,0 +1,41 @@
+{
+  "backend": "https://openeo.dataspace.copernicus.eu/openeo/1.2",
+  "job_id": "j-2612111450214f07ab58519b6cf248d8",
+  "graph_sha256": "c0685ce4e22e013f41783d274daf69a0ac313caf0c77302ff88baa5bb01b8d1e",
+  "status": "finished",
+  "created": "2026-12-11T14:50:21Z",
+  "updated": "2026-12-11T15:10:01Z",
+  "costs": 11,
+  "usage": {
+    "cpu": {
+      "unit": "cpu-seconds",
+      "value": 3585.99
+    },
+    "duration": {
+      "unit": "seconds",
+      "value": 1115
+    },
+    "max_executor_memory": {
+      "unit": "gb",
+      "value": 1.65289306640625
+    },
+    "memory": {
+      "unit": "mb-seconds",
+      "value": 21206640
+    },
+    "memory_requested": {
+      "unit": "mb-seconds",
+      "value": 15790080
+    },
+    "network_received": {
+      "unit": "b",
+      "value": 3308106
+    }
+  },
+  "requested_budget": 100,
+  "budget_note": "API budget request; backend enforcement must not be assumed",
+  "checked_at_utc": "2026-12-11T15:13:04.472436+00:00",
+  "accepted_for_publication": false,
+  "published_observations": 0,
+  "scope": "Execution receipt only; finished status does not establish scientific validity"
+}

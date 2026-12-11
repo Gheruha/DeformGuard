@@ -27,7 +27,7 @@ do $$ declare affected integer; begin
 end $$;
 update public.investigations set status='follow_up_planned',next_action='Obtain field measurements' where revision=2;
 update public.investigations set status='closed',closure_note='Evidence handed to reviewer' where revision=3;
-select set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-222222222222"}',true);
+select set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-222222222222","is_anonymous":false}',true);
 do $$ declare affected integer; begin
   if exists (select 1 from public.investigations) then raise exception 'Another analyst read the case'; end if;
   update public.investigations set title='Wrong analyst' where id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
@@ -36,7 +36,7 @@ do $$ declare affected integer; begin
 end $$;
 select set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-222222222222","is_anonymous":true}',true);
 do $$ begin
-  begin insert into public.investigations(title,question,dataset_id,cell_id,window_start,cutoff) values ('Guest','Question','case-fixture','r1c1','2020-01-01','2020-01-13'); raise exception 'Guest wrote case'; exception when insufficient_privilege then null; end;
+  begin insert into public.investigations(title,question,dataset_id,cell_id,window_start,cutoff) values ('Guest','Question','case-fixture','r1c1','2020-01-01','2020-01-13'); raise exception 'Guest wrote case'; exception when insufficient_privilege or no_data_found then null; end;
 end $$;
 set local role anon;
 do $$ begin

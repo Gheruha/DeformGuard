@@ -1,0 +1,120 @@
+{
+  "checked_at_utc": "2026-12-11T14:47:47.736584+00:00",
+  "as_of": "2026-12-11",
+  "period_start": "2025-01-01",
+  "point": [
+    20.3,
+    44.67
+  ],
+  "point_meaning": "Approximate Umka search point, not asset attribution",
+  "accepted_for_publication": false,
+  "receipts": [
+    {
+      "url": "https://api.daac.asf.alaska.edu/services/search/param?dataset=SENTINEL-1&processingLevel=SLC&beamMode=IW&polarization=VV%2BVH&intersectsWith=POINT%2820.3+44.67%29&start=2025-01-01T00%3A00%3A00Z&end=2026-12-12T00%3A00%3A00Z&output=geojson&maxResults=2000",
+      "bytes": 556764,
+      "sha256": "0d2a125ceed28e0ae48109cbc05e7f60e66c3908d617d03f79f7533df9bf0283",
+      "retrieved_at_utc": "2026-12-11T14:47:51.344001+00:00"
+    },
+    {
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Bursts?%24filter=OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%2820.3+44.67%29%27%29+and+ContentDate%2FStart+ge+2025-01-01T00%3A00%3A00Z+and+ContentDate%2FStart+lt+2026-12-12T00%3A00%3A00Z+and+ParentProductType+eq+%27IW_SLC__1S%27+and+PolarisationChannels+eq+%27VV%27+and+RelativeOrbitNumber+eq+175&%24orderby=ContentDate%2FStart+desc&%24top=1000&%24count=true",
+      "bytes": 180951,
+      "sha256": "ccce0a127d52fb3c7181228b406577d8883aacb9aade046ccf6b1f0d50b64677",
+      "retrieved_at_utc": "2026-12-11T14:47:56.439946+00:00"
+    }
+  ],
+  "errors": [],
+  "excluded_bursts": [
+    {
+      "burst_id": "73953103-58f9-4ef2-9280-9e3a75e73ac5",
+      "scene": "S1C_IW_SLC__1SDV_20250404T163228_20250404T163255_001746_0030F2_6A0D",
+      "reason": "Parent scene absent from independent ASF search; excluded from trial"
+    }
+  ],
+  "scene_count": 232,
+  "matched_ascending_bursts": 115,
+  "groups": [
+    {
+      "relative_orbit": 153,
+      "direction": "DESCENDING",
+      "satellite": "A",
+      "scenes": 47,
+      "acquisition_days": 46,
+      "first": "2025-01-03",
+      "latest": "2026-06-27",
+      "scenes_by_year": {
+        "2025": 32,
+        "2026": 15
+      },
+      "total_full_scene_bytes": 220039032415
+    },
+    {
+      "relative_orbit": 153,
+      "direction": "DESCENDING",
+      "satellite": "C",
+      "scenes": 49,
+      "acquisition_days": 49,
+      "first": "2025-04-15",
+      "latest": "2026-12-01",
+      "scenes_by_year": {
+        "2025": 22,
+        "2026": 27
+      },
+      "total_full_scene_bytes": 228195671474
+    },
+    {
+      "relative_orbit": 153,
+      "direction": "DESCENDING",
+      "satellite": "D",
+      "scenes": 20,
+      "acquisition_days": 20,
+      "first": "2026-04-23",
+      "latest": "2026-12-07",
+      "scenes_by_year": {
+        "2026": 20
+      },
+      "total_full_scene_bytes": 107882406851
+    },
+    {
+      "relative_orbit": 175,
+      "direction": "ASCENDING",
+      "satellite": "A",
+      "scenes": 46,
+      "acquisition_days": 46,
+      "first": "2025-01-04",
+      "latest": "2026-06-28",
+      "scenes_by_year": {
+        "2025": 31,
+        "2026": 15
+      },
+      "total_full_scene_bytes": 213982516689
+    },
+    {
+      "relative_orbit": 175,
+      "direction": "ASCENDING",
+      "satellite": "C",
+      "scenes": 50,
+      "acquisition_days": 49,
+      "first": "2025-04-16",
+      "latest": "2026-12-02",
+      "scenes_by_year": {
+        "2025": 23,
+        "2026": 27
+      },
+      "total_full_scene_bytes": 235076881147
+    },
+    {
+      "relative_orbit": 175,
+      "direction": "ASCENDING",
+      "satellite": "D",
+      "scenes": 20,
+      "acquisition_days": 20,
+      "first": "2026-04-24",
+      "latest": "2026-12-08",
+      "scenes_by_year": {
+        "2026": 20
+      },
+      "total_full_scene_bytes": 110614979633
+    }
+  ],
+  "status": "raw_inputs_available_processing_unverified"
+}

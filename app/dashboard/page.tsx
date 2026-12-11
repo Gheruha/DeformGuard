@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { requireAnalyst, observationConfig } from "@/lib/supabase/server";
 import type { Metadata } from "next";
 import { CalendarDays, Database, Layers3, MapPin, Satellite, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
@@ -15,13 +17,15 @@ import { dateLabel, type ArchiveSummary } from "@/lib/archive-view";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Umka regional archive",
+  robots: { index: false, follow: false },
   description: "Explore native satellite measurement cells near Umka, their historical displacement estimates, missing values and source quality.",
 };
 
 export default async function Dashboard() {
+  const session = await requireAnalyst("/dashboard");
   const [pilot, archive] = await Promise.all([
     getPilotStatus(),
-    queryObservationCatalog({ url: process.env.NEXT_PUBLIC_SUPABASE_URL, publishableKey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }),
+    queryObservationCatalog(observationConfig(session.accessToken)),
   ]);
   let dataset: ArchiveSummary | null = null;
   if (archive.status === "ready") {
@@ -55,6 +59,8 @@ export default async function Dashboard() {
           <div><p className="eyebrow text-primary">UMKA · REGIONAL ARCHIVE</p><h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Ground movement, in context.</h1><p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"><MapPin aria-hidden="true" className="size-4" />{pilot.region?.name ?? "Umka"}, {pilot.region?.country ?? "Serbia"}<span aria-hidden="true" className="px-1 text-muted-foreground/50">/</span>State Road 26 study area</p></div>
           <Badge variant="outline" className="w-fit rounded-full border-primary/20 bg-accent px-3 py-1.5 font-normal text-accent-foreground"><span aria-hidden="true" className="mr-1 size-1.5 rounded-full bg-primary" />Historical archive · not live monitoring</Badge>
         </div>
+
+        <Link href="/dashboard/recent" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-5 text-sm transition-colors hover:bg-accent"><span className="flex items-center gap-3"><Satellite aria-hidden="true" className="size-5 text-primary" /><span><strong className="block">A first look at November 2026</strong><span className="text-muted-foreground">Explore our first processed radar pair · experimental</span></span></span><span className="font-medium text-primary">View research preview →</span></Link>
 
         <section aria-label="Archive summary" className="mb-6 grid gap-3 sm:grid-cols-3 sm:gap-4">
           {[

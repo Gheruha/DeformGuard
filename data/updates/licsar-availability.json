@@ -1,0 +1,183 @@
+{
+  "checked_at_utc": "2026-12-11T14:35:15.543847+00:00",
+  "as_of": "2026-12-11",
+  "target": {
+    "longitude": 20.3,
+    "latitude": 44.67,
+    "meaning": "Approximate Umka search point, not a surveyed asset or landslide boundary"
+  },
+  "published_frame": "175A_04592_131313",
+  "published_cutoff": "2024-02-27",
+  "freshness_limit_days": 30,
+  "window_days": 180,
+  "scope": "Availability audit; listing dates are not validated displacement observations",
+  "accepted_for_publication": false,
+  "receipts": [
+    {
+      "url": "https://comet.nerc.ac.uk/licsar/LiCSAR_portal.html",
+      "bytes": 13238504,
+      "sha256": "08ea91e1c04c513a02f07c2c314bb3bae81be335f95046f94fc9554cb9f58bcf",
+      "retrieved_at_utc": "2026-12-11T14:35:51.337391+00:00"
+    },
+    {
+      "url": "https://gws-access.jasmin.ac.uk/public/nceo_geohazards/LiCSAR_products/153/153D_04498_131313/interferograms/",
+      "bytes": 364432,
+      "sha256": "4c30af93c76b74f12f29dcea473a121f5ca0bba1839f99d0904259a67bbb8548",
+      "retrieved_at_utc": "2026-12-11T14:35:55.278739+00:00"
+    },
+    {
+      "url": "https://gws-access.jasmin.ac.uk/public/nceo_geohazards/LiCSAR_products.future/153/153D_04498_131313/interferograms/",
+      "bytes": 364453,
+      "sha256": "c3c2bd33aa0550df765c6e55e13f074cfd1dc90fac0ce05c9b075855092e86a4",
+      "retrieved_at_utc": "2026-12-11T14:35:54.787369+00:00"
+    },
+    {
+      "url": "https://gws-access.jasmin.ac.uk/public/nceo_geohazards/LiCSAR_products/153/153D_04498_131313/epochs/",
+      "bytes": 72362,
+      "sha256": "f3328175ce77653dd35d7bea1dd9b754e99cf72dfad1ecbd71c4395d0d81cc9e",
+      "retrieved_at_utc": "2026-12-11T14:35:52.424078+00:00"
+    },
+    {
+      "url": "https://gws-access.jasmin.ac.uk/public/nceo_geohazards/LiCSAR_products/175/175A_04592_131313/interferograms/",
+      "bytes": 352392,
+      "sha256": "022985aa856a0ed463cc5bb2ed004cbf88381a7c199e00bdb7e500db8385b70b",
+      "retrieved_at_utc": "2026-12-11T14:35:56.948915+00:00"
+    },
+    {
+      "url": "https://gws-access.jasmin.ac.uk/public/nceo_geohazards/LiCSAR_products.future/175/175A_04592_131313/interferograms/",
+      "bytes": 352413,
+      "sha256": "8a973f7aa78e5c15ecc7328e402ac4ddc55d282586918252b72ecf837a04021e",
+      "retrieved_at_utc": "2026-12-11T14:35:58.533810+00:00"
+    },
+    {
+      "url": "https://gws-access.jasmin.ac.uk/public/nceo_geohazards/LiCSAR_products/175/175A_04592_131313/epochs/",
+      "bytes": 71180,
+      "sha256": "bc2c09529c448c2e48fedfc5a6befe36f05dd98158370e2eddeba2e6295660b7",
+      "retrieved_at_utc": "2026-12-11T14:35:57.555816+00:00"
+    }
+  ],
+  "frames": [
+    {
+      "frame": "153D_04498_131313",
+      "direction": "descending",
+      "pair_count": 1691,
+      "first_acquisition": "2016-09-11",
+      "latest_interferogram_acquisition": "2024-05-20",
+      "latest_epoch": "2024-05-20",
+      "age_days": 935,
+      "same_frame_as_published": false,
+      "window_start": "2026-06-14",
+      "window_end": "2026-12-11",
+      "network": {
+        "pairs": 0,
+        "epochs": 0,
+        "components": 0,
+        "triangles": 0
+      },
+      "selected_pairs": [],
+      "eligible_for_processing_trial": false,
+      "blockers": [
+        "Latest interferogram acquisition is 935 days old (freshness limit 30 days).",
+        "Requested window lacks a connected network with at least three epochs and a closure triangle."
+      ],
+      "accepted_for_publication": false,
+      "footprint": [
+        [
+          {
+            "lng": [
+              18.7029372848002,
+              19.1460640282572,
+              20.1290503526372,
+              20.1429442782997,
+              21.2607373084604,
+              21.2756655927008,
+              22.4275313752002,
+              21.8212414404003,
+              20.7940503108778,
+              20.7784554303993,
+              18.6669753763005,
+              18.7029372848002
+            ],
+            "lat": [
+              44.2395624347989,
+              46.2238414768603,
+              46.1145376797241,
+              46.1720443279,
+              46.0370321205053,
+              46.0938753439,
+              45.9431492573,
+              43.7743826383999,
+              43.913206074829,
+              43.8557432204,
+              44.0741245263999,
+              44.2395624347989
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "frame": "175A_04592_131313",
+      "direction": "ascending",
+      "pair_count": 1635,
+      "first_acquisition": "2016-01-04",
+      "latest_interferogram_acquisition": "2024-02-27",
+      "latest_epoch": "2024-02-27",
+      "age_days": 1018,
+      "same_frame_as_published": true,
+      "window_start": "2026-06-14",
+      "window_end": "2026-12-11",
+      "network": {
+        "pairs": 0,
+        "epochs": 0,
+        "components": 0,
+        "triangles": 0
+      },
+      "selected_pairs": [],
+      "eligible_for_processing_trial": false,
+      "blockers": [
+        "Latest interferogram acquisition is 1018 days old (freshness limit 30 days).",
+        "No acquisition newer than the existing published archive.",
+        "Requested window lacks a connected network with at least three epochs and a closure triangle."
+      ],
+      "accepted_for_publication": false,
+      "footprint": [
+        [
+          {
+            "lng": [
+              18.6815799157001,
+              18.2576147641002,
+              19.3163986483716,
+              19.2962440543006,
+              20.4882429409003,
+              20.5279837400784,
+              21.4965230208998,
+              21.9671532561305,
+              20.9584212776999,
+              20.9334536693131,
+              18.8547232251995,
+              18.6815799157001
+            ],
+            "lat": [
+              43.4831719243981,
+              44.9697089905,
+              45.1103723391051,
+              45.1682122377,
+              45.314481351,
+              45.1864862528183,
+              45.2962326445,
+              43.145850670268,
+              43.0264518396999,
+              43.1341974240746,
+              42.8008559307,
+              43.4831719243981
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "portal_compiled_on": "2026-12-07",
+  "status": "blocked"
+}
