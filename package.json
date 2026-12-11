@@ -6,6 +6,7 @@
     "node": "24.x"
   },
   "scripts": {
+    "demo:check": "node --import tsx scripts/demo/verify.ts",
     "data:probe": "node --import tsx scripts/data/probe.ts",
     "dev": "next dev --webpack",
     "build": "next build --webpack",

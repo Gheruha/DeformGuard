@@ -201,7 +201,9 @@ as **READY** (`dpl_4YNB6KxhK1RSzYRHhxqFRMqQNBiB`). This confirms the hosted
 build succeeded. The authenticated checks above exercised the local app and
 hosted database. The timestamp fix is a follow-up change requiring a new preview.
 
-Production at `https://deformguard.vercel.app` still serves commit `6f2811c`
-on `master`, containing regional comparison but not the saved-case feature.
-The investigation migrations are already hosted. Complete the acceptance checks
-above before merging the feature for production release.
+At that initial check, production still served `6f2811c`. Subsequently, PR #8
+merged as `2804299`, including timestamp fix `b7d340b`. Production deployment
+`dpl_5E9uexnVcNK64aEFWM1KD4ShMfcR` reached READY on 11 December; the new public
+release checker passes all 15 route/data checks. The investigation migrations
+are already hosted. See [deployment record](../deployment.md) for the current
+release and the remaining production rehearsal checks.

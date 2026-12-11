@@ -150,8 +150,9 @@ The foundation is committed as `8039dcb` and the plan as `faa5abd`. Observation
 import is committed as `f7a69dd`. The archive explorer is on `feat/map-history`,
 based on that commit. Evidence export work is on `feat/evidence-export`, based
 on the map/history deployment fix `da15e23` and committed as `28cd239`.
-Regional comparison is committed as `496e1a2`. Saved cases are on
-`feat/investigation-workflow`, based on `496e1a2`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
+Regional comparison is committed as `496e1a2`. Saved cases and the timestamp fix
+are merged into `master` as `2804299`. Demo checks and handover materials are on
+`chore/demo-release`, based on that production merge. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 branch conventions, commit guidance, and the feature-documentation checklist.
 Implementation notes:
 
@@ -164,10 +165,19 @@ Implementation notes:
 - [007: Historical cutoffs and evidence exports](docs/features/007-evidence-export.md)
 - [008: Regional trends and investigation notes](docs/features/008-regional-comparison.md)
 - [009: Private saved investigations](docs/features/009-investigation-workflow.md)
+- [010: Demo verification and handover](docs/features/010-demo-release.md)
+- [Demo walkthrough and submission checklist](docs/demo/walkthrough.md)
+- [Five-minute pitch](docs/demo/pitch.md)
+- [SWOT, PESTEL and Business Model Canvas](docs/demo/business-model.md)
 - [Architecture and repository assessment](docs/architecture.md)
 - [Next milestones](docs/roadmap.md)
 - [Research: problem, sources, and scientific limits](docs/research/problem-and-data.md)
 - [Build plan: scope, data gates, branches, commits, tests, and demo delivery](docs/implementation-plan.md)
+
+Before a rehearsal, run `npm run demo:check -- --url https://deformguard.vercel.app`.
+It checks public routes and all nine reviewed histories without a login or writes.
+Exit code 1 means a release check failed. Signed-in browser behavior, actual file
+downloads, email redirects and the recording remain separate acceptance steps.
 
 The regional release passed the source-convention, mask and geometry review
 for historical archive display. It preserves missing values and the original
