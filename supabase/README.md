@@ -76,7 +76,7 @@ local target default and explicit selection of hosted projects.
 
 ## Regional observation archive (feature 005)
 
-Migration `20261209162947_create_observation_datasets.sql` was applied to the
+Migration `20261209164454_create_observation_datasets.sql` was applied to the
 hosted DeformGuard project on 9 December 2026. It adds `observation_datasets`,
 `measurement_cells`, and `displacement_observations`, plus restricted import
 and publish functions. The reviewed nine-cell release is published. Apply both
@@ -97,3 +97,16 @@ Adjust `PG_BIN` to your PostgreSQL installation, or put `pg_config` on PATH.
 The script creates and removes its own socket-only instance. Its fixtures never
 leave that disposable database. See [feature 005](../docs/features/005-observation-import.md)
 for the source review, reproducible import, API behavior and verified counts.
+
+## Private investigations
+
+Migrations `20261211120638_create_investigations.sql` and
+`20261211121023_optimize_investigation_policy.sql` were applied to the existing
+project on 11 December 2026. They add owner-only case storage, database-captured
+evidence and revision-checked updates. Authenticated users receive only the
+necessary column privileges; anonymous visitors receive no case access.
+
+Auth email delivery and redirect URLs are separate dashboard settings. Follow
+[feature 009](../docs/features/009-investigation-workflow.md) before first-account
+and deployed acceptance testing. Never disable confirmation or grant public
+write permissions to work around setup failures.

@@ -16,7 +16,10 @@ support road-level rankings or safety assessments. Historical cutoffs and tracea
 CSV/printable briefings are implemented. This branch adds a shared-period comparison
 of exploratory regional trends and analyst notes in exports; see
 [feature 008](docs/features/008-regional-comparison.md) for checks and limitations.
-The deployment record identifies the current hosted version.
+This branch adds private saved investigation cases with an immutable evidence
+snapshot, editable questions/actions, workflow status and case exports. See
+[feature 009](docs/features/009-investigation-workflow.md) for account setup and
+acceptance checks. The deployment record identifies the current hosted version.
 
 ## Stack and repository
 
@@ -33,8 +36,8 @@ The deployment record identifies the current hosted version.
 
 The frontend uses TypeScript, React 19, Tailwind CSS 4, and shadcn/ui. Vercel
 hosts the Next.js application. Supabase provides the PostgreSQL database for
-this release; authentication and file storage are planned capabilities, not
-implemented features. See [the architecture decision](docs/architecture.md).
+this release. This branch adds email/password authentication for private cases;
+file storage remains a planned capability. See [the architecture decision](docs/architecture.md).
 
 ## Run locally
 
@@ -147,7 +150,8 @@ The foundation is committed as `8039dcb` and the plan as `faa5abd`. Observation
 import is committed as `f7a69dd`. The archive explorer is on `feat/map-history`,
 based on that commit. Evidence export work is on `feat/evidence-export`, based
 on the map/history deployment fix `da15e23` and committed as `28cd239`.
-Regional comparison work is on `feat/regional-comparison`, based on `28cd239`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
+Regional comparison is committed as `496e1a2`. Saved cases are on
+`feat/investigation-workflow`, based on `496e1a2`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 branch conventions, commit guidance, and the feature-documentation checklist.
 Implementation notes:
 
@@ -159,6 +163,7 @@ Implementation notes:
 - [006: Native-cell map and displacement history](docs/features/006-map-history.md)
 - [007: Historical cutoffs and evidence exports](docs/features/007-evidence-export.md)
 - [008: Regional trends and investigation notes](docs/features/008-regional-comparison.md)
+- [009: Private saved investigations](docs/features/009-investigation-workflow.md)
 - [Architecture and repository assessment](docs/architecture.md)
 - [Next milestones](docs/roadmap.md)
 - [Research: problem, sources, and scientific limits](docs/research/problem-and-data.md)

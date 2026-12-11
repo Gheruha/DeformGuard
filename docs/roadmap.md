@@ -1,6 +1,6 @@
 # Delivery roadmap
 
-Updated 9 December 2026. Submission is **11 December** and Demo Day is
+Updated 11 December 2026. Submission is **11 December** and Demo Day is
 **12 December**, confirmed by the team. No teammate is preparing data.
 
 The detailed working plan is [implementation-plan.md](implementation-plan.md).
@@ -21,7 +21,7 @@ The map/history explorer connects those observations to their footprints,
 quality fields, exact dates and attribution. See features 004–006. The existing
 Python server remains an unused contract skeleton.
 
-## Next: demo delivery
+## Next: account acceptance and demo delivery
 
 Completed branches: `feat/data-feasibility`, `feat/observation-import`, and
 `feat/map-history`. Historical cutoff filtering and CSV/printable briefing
@@ -30,6 +30,10 @@ Regional trend comparison and selection-scoped analyst notes are implemented on
 `feat/regional-comparison`, based on that commit. See
 [feature 008](features/008-regional-comparison.md) for verification and the
 remaining preview/download acceptance checks.
+
+Saved cases are implemented on `feat/investigation-workflow`, with the private
+table migrations already applied. First-account sign-in and the authenticated
+browser walkthrough remain acceptance steps; see [feature 009](features/009-investigation-workflow.md).
 
 1. **`feat/inspection-baseline`, deferred:** add robust trends and explainable
    screening only if spatial support, temporal coverage, and calibration pass.
@@ -67,8 +71,8 @@ geography and never substitutes fictional Umka observations.
 - **12 December:** demonstrate the frozen release, with a recorded backup.
 
 Drop rankings and ML before sacrificing source integrity or a working evidence
-path. Raw SLC processing, operational alerts, accounts, and field-note storage
-are later work. A retrospective archive view does not prove prospective warning
+path. Raw SLC processing, operational alerts and team collaboration are later work. Private analyst
+accounts and saved case notes are now implemented pending account acceptance. A retrospective archive view does not prove prospective warning
 performance.
 
 ## After the demonstration

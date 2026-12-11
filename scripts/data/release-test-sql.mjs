@@ -17,4 +17,4 @@ do $$ begin
     raise exception 'Real release count or missing-value mismatch';
   end if;
 end $$;
-rollback;`);
+${process.argv.includes("--retain") ? "commit;" : "rollback;"}`);

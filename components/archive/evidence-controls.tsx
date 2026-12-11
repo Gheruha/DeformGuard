@@ -1,5 +1,7 @@
 "use client";
 
+import { downloadFile } from "@/lib/browser-download";
+import { CreateCase } from "@/components/investigations/create-case";
 import { useState } from "react";
 import { CalendarRange, Download, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -32,14 +34,6 @@ export function CutoffControls({ dataset, cutoff, onApply }: {
   </section>;
 }
 
-function download(content: string, mime: string, filename: string) {
-  const url = URL.createObjectURL(new Blob([content], { type: mime }));
-  const link = document.createElement("a");
-  link.href = url; link.download = filename;
-  document.body.append(link); link.click(); link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 10000);
-}
-
 export function EvidenceActions({ dataset, cell, rows, cutoff, start, note, onNoteChange, trend }: {
   dataset: ArchiveSummary; cell: ArchiveCell; rows: ArchiveObservation[] | null; cutoff: string; start: string;
   note: string; onNoteChange: (note: string) => void; trend: RegionalTrend | null;
@@ -51,7 +45,7 @@ export function EvidenceActions({ dataset, cell, rows, cutoff, start, note, onNo
     try {
       const snapshot = evidenceSnapshot(dataset, cell, rows, cutoff, new Date().toISOString(), { start, note });
       const filename = `deformguard-${dataset.id}-${cell.cell_id}-from-${start}-through-${cutoff}.${format}`;
-      download(format === "csv" ? evidenceCsv(snapshot) : evidenceBriefing(snapshot), format === "csv" ? "text/csv;charset=utf-8" : "text/html;charset=utf-8", filename);
+      downloadFile(format === "csv" ? evidenceCsv(snapshot) : evidenceBriefing(snapshot), format === "csv" ? "text/csv;charset=utf-8" : "text/html;charset=utf-8", filename);
       setMessage(`${format === "csv" ? "CSV" : "Briefing"} download requested for ${cell.cell_id}, through ${dateLabel(cutoff)}.`);
     } catch { setMessage("Export could not be prepared. Reload the selected history and try again."); }
   }
@@ -63,5 +57,6 @@ export function EvidenceActions({ dataset, cell, rows, cutoff, start, note, onNo
       <div className="flex flex-wrap gap-2"><Button variant="outline" size="sm" disabled={!enabled} onClick={() => exportFile("csv")}><Download aria-hidden="true" />Download CSV</Button><Button size="sm" disabled={!enabled} onClick={() => exportFile("html")}><FileText aria-hidden="true" />Download briefing</Button></div>
     </div>
     <p role="status" className="mt-2 text-xs text-muted-foreground">{message || (!enabled ? "Exports become available when the selected history has loaded." : "")}</p>
+    <CreateCase datasetId={dataset.id} cellId={cell.cell_id} start={start} cutoff={cutoff} note={note} enabled={enabled} />
   </div>;
 }

@@ -136,7 +136,7 @@ git add .gitignore README.md package.json app/api lib/pilot-query.ts \
   scripts/data/import.ts scripts/data/normalize_sample.py \
   scripts/data/release-test-sql.mjs scripts/data/test_normalize.py \
   scripts/test-database.sh data/releases/umka-regional-v1 \
-  supabase/README.md supabase/migrations/20261209162947_create_observation_datasets.sql \
+  supabase/README.md supabase/migrations/20261209164454_create_observation_datasets.sql \
   supabase/tests/observation_import.sql tests/observation-query.test.ts \
   tests/release-import.test.ts docs/features/005-observation-import.md
 git diff --cached --stat

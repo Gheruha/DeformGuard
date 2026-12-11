@@ -122,3 +122,17 @@ Technical references:
 [API keys](https://supabase.com/docs/guides/getting-started/api-keys),
 [shadcn/ui](https://ui.shadcn.com/docs/installation/next), and
 [Vercel Next.js hosting](https://vercel.com/docs/frameworks/full-stack/nextjs).
+
+## Saved investigation boundary (11 December 2026)
+
+The investigation branch adds client-side Supabase Auth and private case reads/writes.
+Next.js serves the page shells; the Data API verifies the JWT and Postgres RLS
+enforces owner isolation. Public archive reads retain their existing unauthenticated
+server path. No privileged key or new backend service is introduced.
+
+A security-invoker database trigger captures eligible published source observations
+when a case is inserted. Evidence and ownership are immutable; case fields use
+column-restricted grants and revision-checked updates. Evidence has a versioned
+method identifier and exports include the saved case revision. There is no shared
+team model or full edit-history log in this release. See
+[feature 009](features/009-investigation-workflow.md) for schema, Auth settings and checks.

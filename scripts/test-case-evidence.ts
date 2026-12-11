@@ -1,0 +1,13 @@
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import { caseEvidenceSnapshot } from "../lib/investigations";
+import { evidenceBriefing, evidenceCsv } from "../lib/evidence-export";
+const row=JSON.parse(readFileSync(process.argv[2],"utf8"));
+const snapshot=caseEvidenceSnapshot(row,new Date().toISOString());
+assert.equal(snapshot.observations.length,31);
+assert.equal(snapshot.summary.missing,0);
+assert.ok(Math.abs(snapshot.analysis!.rateMmYear!+16.105290911414407)<1e-10);
+assert.equal(snapshot.metadata.case_status,"Draft");
+assert.ok(evidenceCsv(snapshot).includes(row.question));
+assert.ok(evidenceBriefing(snapshot).includes(row.question));
+console.log("Passed database-captured real evidence through case validation, trend and exports");
