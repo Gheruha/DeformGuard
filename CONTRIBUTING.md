@@ -24,8 +24,9 @@ scientific-model changes into the same review.
 ## Current baseline and next commits
 
 Production `master` includes saved investigations and their timestamp fix at
-merge `2804299`. The next branch is `chore/demo-release`, based on that merge,
-with suggested commit `chore(demo): add release checks and presentation materials`.
+merge `2804299`. Demo preparation is committed as `695fbfc` on
+`chore/demo-release`. The current branch is `feat/licsar-update`, based on that
+commit, with suggested commit `feat(data): audit LiCSAR coverage and update readiness`.
 See [the roadmap](docs/roadmap.md) for current status; the earlier implementation
 plan records the research decisions and original sequencing.
 

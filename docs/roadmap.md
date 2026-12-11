@@ -81,6 +81,16 @@ performance.
 
 ## After the demonstration
 
+The first recent-update investigation is on `feat/licsar-update`, based on
+`695fbfc`. Its repeatable LiCSAR audit found no recent interferograms in either
+public frame covering the approximate Umka point: ascending ends 27 February
+2024 and descending ends 20 May 2024. The 180-day trial window has zero pairs.
+LiCSBAS source is pinned and inspected, but processing has not run. See
+[feature 011](features/011-licsar-update.md) for the checked source receipts,
+acceptance gates and remaining work. A recent update now depends on provider
+processing or a separate raw Sentinel-1 SLC pipeline; scheduling the existing
+archive importer would not resolve this data gap.
+
 Seek engineering review, obtain suitable local data and independent comparison
 measurements, evaluate the baseline and ML honestly, and then add reliable
 scheduled updates and inspection feedback. Measure cost and resolve commercial

@@ -21,6 +21,13 @@ snapshot, editable questions/actions, workflow status and case exports. See
 [feature 009](docs/features/009-investigation-workflow.md) for account setup and
 acceptance checks. The deployment record identifies the current hosted version.
 
+The first recent-update check is implemented on `feat/licsar-update`. The two
+public LiCSAR frames covering the Umka search point still end in February/May
+2024 as checked on 11 December 2026. Run `npm run data:licsar` to refresh the
+availability report; exit code 2 means inputs are blocked or the check failed.
+No recent displacement update has been produced. See
+[feature 011](docs/features/011-licsar-update.md) for the evidence and next data dependency.
+
 ## Stack and repository
 
 | Location | Role |
@@ -154,6 +161,8 @@ Regional comparison is committed as `496e1a2`. Saved cases and the timestamp fix
 are merged into `master` as `2804299`. Demo checks and handover materials are on
 `chore/demo-release`, based on that production merge. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 branch conventions, commit guidance, and the feature-documentation checklist.
+The LiCSAR availability audit is on `feat/licsar-update`, based on demo release
+commit `695fbfc`.
 Implementation notes:
 
 - [001: Web foundation](docs/features/001-web-foundation.md)
@@ -166,6 +175,7 @@ Implementation notes:
 - [008: Regional trends and investigation notes](docs/features/008-regional-comparison.md)
 - [009: Private saved investigations](docs/features/009-investigation-workflow.md)
 - [010: Demo verification and handover](docs/features/010-demo-release.md)
+- [011: LiCSAR availability and recent-update blocker](docs/features/011-licsar-update.md)
 - [Demo walkthrough and submission checklist](docs/demo/walkthrough.md)
 - [Five-minute pitch](docs/demo/pitch.md)
 - [SWOT, PESTEL and Business Model Canvas](docs/demo/business-model.md)
