@@ -14,3 +14,13 @@ after `--` to write elsewhere.
 
 See [feature 011](../../docs/features/011-licsar-update.md) for the source
 findings, commands, limitations and the remaining LiCSBAS processing work.
+
+`sentinel1-availability.json` records the separate raw-SLC catalog search;
+`sentinel1-trial.json` fixes the first one-pair processing request. Both remain
+unapproved for publication. The prepared manifest is not a job status report;
+private job state and result links are under ignored `data/raw/sentinel1/`.
+`sentinel1-run.json` is the latest explicitly checked execution receipt, without
+tokens, signed URLs or private logs. Its status is a snapshot, not a live feed.
+See [feature 012](../../docs/features/012-sentinel-raw-update.md) before refreshing
+the manifest of an active job. No file in this directory is an importable
+displacement dataset.

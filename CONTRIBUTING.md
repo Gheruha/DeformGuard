@@ -25,8 +25,9 @@ scientific-model changes into the same review.
 
 Production `master` includes saved investigations and their timestamp fix at
 merge `2804299`. Demo preparation is committed as `695fbfc` on
-`chore/demo-release`. The current branch is `feat/licsar-update`, based on that
-commit, with suggested commit `feat(data): audit LiCSAR coverage and update readiness`.
+`chore/demo-release`. LiCSAR availability is committed as `c3c2b77`.
+The current branch is `feat/sentinel-raw-update`, based on that commit, with
+suggested commit `feat(data): process the first Umka Sentinel-1 interferogram`.
 See [the roadmap](docs/roadmap.md) for current status; the earlier implementation
 plan records the research decisions and original sequencing.
 

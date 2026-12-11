@@ -27,6 +27,12 @@ public LiCSAR frames covering the Umka search point still end in February/May
 availability report; exit code 2 means inputs are blocked or the check failed.
 No recent displacement update has been produced. See
 [feature 011](docs/features/011-licsar-update.md) for the evidence and next data dependency.
+Raw Sentinel-1 SLC imagery is available in 2025–2026. A separate one-pair
+processing trial on `feat/sentinel-raw-update` successfully produced a real
+8–20 November 2026 interferogram. Its raster has been inspected, while scientific
+validation and a displacement time series remain pending; see
+[feature 012](docs/features/012-sentinel-raw-update.md). Run `npm run data:sentinel`
+for the catalog check. This does not publish or extend the historical series.
 
 ## Stack and repository
 
@@ -163,6 +169,7 @@ are merged into `master` as `2804299`. Demo checks and handover materials are on
 branch conventions, commit guidance, and the feature-documentation checklist.
 The LiCSAR availability audit is on `feat/licsar-update`, based on demo release
 commit `695fbfc`.
+It is committed as `c3c2b77`; `feat/sentinel-raw-update` starts from that commit.
 Implementation notes:
 
 - [001: Web foundation](docs/features/001-web-foundation.md)
@@ -176,6 +183,7 @@ Implementation notes:
 - [009: Private saved investigations](docs/features/009-investigation-workflow.md)
 - [010: Demo verification and handover](docs/features/010-demo-release.md)
 - [011: LiCSAR availability and recent-update blocker](docs/features/011-licsar-update.md)
+- [012: Raw Sentinel-1 availability and processing trial](docs/features/012-sentinel-raw-update.md)
 - [Demo walkthrough and submission checklist](docs/demo/walkthrough.md)
 - [Five-minute pitch](docs/demo/pitch.md)
 - [SWOT, PESTEL and Business Model Canvas](docs/demo/business-model.md)

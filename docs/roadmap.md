@@ -91,6 +91,17 @@ acceptance gates and remaining work. A recent update now depends on provider
 processing or a separate raw Sentinel-1 SLC pipeline; scheduling the existing
 archive importer would not resolve this data gap.
 
+The raw-SLC route has now passed the acquisition availability check: 232 scenes
+cover the approximate Umka point in 2025–2026, with the latest on 8 December
+2026. `feat/sentinel-raw-update` prepares and submits a single ascending S1C
+burst pair from 8–20 November 2026 through the open-source SNAP/SNAPHU workflow
+on Copernicus openEO. That trial finished in 1,115 seconds using 11 credits;
+its downloaded raster covers Umka and has been inspected. Orbit provenance,
+unit/mask conventions and unwrapping quality still require review before a
+closure triangle and larger stack. See [feature 012](features/012-sentinel-raw-update.md) for
+the exact sources, execution record and quality gates. The 2016–2024 archive
+stays unchanged; a future 2025–2026 product will be a separate reviewed release.
+
 Seek engineering review, obtain suitable local data and independent comparison
 measurements, evaluate the baseline and ML honestly, and then add reliable
 scheduled updates and inspection feedback. Measure cost and resolve commercial

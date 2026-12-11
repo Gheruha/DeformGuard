@@ -136,3 +136,7 @@ in unit tests and are never published as observations.
 Before committing, rerun the commands above and `git diff --check`. Confirm the
 report remains explicitly unapproved and that `data/raw/` is ignored. Suggested
 commit: `feat(data): audit LiCSAR coverage and update readiness`.
+
+Follow-up: [feature 012](012-sentinel-raw-update.md) checks the raw Sentinel-1
+catalog and starts a separate processing trial. Its available raw inputs do
+not alter this audit of the published LiCSAR interferograms.

@@ -1,0 +1,95 @@
+{
+  "file": "phase_coh_20261108T163259_20261120T163259.tif",
+  "bytes": 94666145,
+  "sha256": "45f2fcc0586119cc2bdf9a64c010b4a8f0622cd5b0babbbe8e23d3a4eefd0d06",
+  "accepted_for_publication": false,
+  "aoi_wgs84": [
+    20.27,
+    44.64,
+    20.33,
+    44.7
+  ],
+  "scope": "Raster support and value inspection only; phase is not validated displacement",
+  "bands": [
+    {
+      "band": 1,
+      "description": "Phase_ifg_VV",
+      "pixels": 111556,
+      "finite_pixels": 111556,
+      "masked_pixels": 0,
+      "nonfinite_unmasked_pixels": 0,
+      "zero_pixels": 0,
+      "nodata": "None",
+      "unit": null,
+      "quantiles": {
+        "min": -3.1203434467315674,
+        "p10": -2.216822624206543,
+        "median": -0.5967220664024353,
+        "p90": 1.704995572566986,
+        "max": 3.126462697982788
+      }
+    },
+    {
+      "band": 2,
+      "description": "Unw_Phase_ifg_VV",
+      "pixels": 111556,
+      "finite_pixels": 111556,
+      "masked_pixels": 0,
+      "nonfinite_unmasked_pixels": 0,
+      "zero_pixels": 0,
+      "nodata": "None",
+      "unit": null,
+      "quantiles": {
+        "min": -14.976266860961914,
+        "p10": -4.219622850418091,
+        "median": -1.9343342185020447,
+        "p90": 0.16897834837436676,
+        "max": 8.515090942382812
+      }
+    },
+    {
+      "band": 3,
+      "description": "coh_VV",
+      "pixels": 111556,
+      "finite_pixels": 111556,
+      "masked_pixels": 0,
+      "nonfinite_unmasked_pixels": 0,
+      "zero_pixels": 0,
+      "nodata": "None",
+      "unit": null,
+      "quantiles": {
+        "min": 0.03836572542786598,
+        "p10": 0.19344881922006607,
+        "median": 0.3433869481086731,
+        "p90": 0.5656165480613708,
+        "max": 0.9911478757858276
+      },
+      "outside_coherence_range": 0,
+      "fraction_finite_above_0_3": 0.6188192477320807
+    }
+  ],
+  "limitations": [
+    "Coherence 0.3 is descriptive only, not a calibrated acceptance threshold",
+    "One or more band units are absent from raster metadata; verify source conventions before interpreting phase",
+    "No explicit nodata value is declared; finite pixels alone do not establish valid phase support"
+  ],
+  "crs": "EPSG:4326",
+  "width": 7161,
+  "height": 1890,
+  "bounds": [
+    19.401005022657717,
+    44.48340505972935,
+    20.687572172573695,
+    44.82296823712653
+  ],
+  "pixel_size": [
+    0.0001796630568239043,
+    0.0001796630568239043
+  ],
+  "descriptions": [
+    "Phase_ifg_VV",
+    "Unw_Phase_ifg_VV",
+    "coh_VV"
+  ],
+  "status": "inspected_not_validated"
+}

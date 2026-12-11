@@ -1,0 +1,3 @@
+# Isolated processing client; install under ignored data/raw/sentinel1/.venv.
+openeo==0.55.1
+rasterio==1.5.2
