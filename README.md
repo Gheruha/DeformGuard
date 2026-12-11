@@ -184,6 +184,7 @@ Implementation notes:
 - [010: Demo verification and handover](docs/features/010-demo-release.md)
 - [011: LiCSAR availability and recent-update blocker](docs/features/011-licsar-update.md)
 - [012: Raw Sentinel-1 availability and processing trial](docs/features/012-sentinel-raw-update.md)
+- [013: Pilot accounts, private reports and recent-radar preview](docs/features/013-pilot-accounts.md)
 - [Demo walkthrough and submission checklist](docs/demo/walkthrough.md)
 - [Five-minute pitch](docs/demo/pitch.md)
 - [SWOT, PESTEL and Business Model Canvas](docs/demo/business-model.md)
@@ -193,9 +194,11 @@ Implementation notes:
 - [Build plan: scope, data gates, branches, commits, tests, and demo delivery](docs/implementation-plan.md)
 
 Before a rehearsal, run `npm run demo:check -- --url https://deformguard.vercel.app`.
-It checks public routes and all nine reviewed histories without a login or writes.
-Exit code 1 means a release check failed. Signed-in browser behavior, actual file
-downloads, email redirects and the recording remain separate acceptance steps.
+On the account-enabled release, this checks public routes and verifies that the
+pilot and its APIs reject signed-out access. `--authenticated` checks all nine
+reviewed histories using a private session cookie from the environment. See
+[feature 013](docs/features/013-pilot-accounts.md) for deployment order, account
+setup and manual acceptance. Exit code 1 means the requested check failed.
 
 The regional release passed the source-convention, mask and geometry review
 for historical archive display. It preserves missing values and the original

@@ -1,6 +1,18 @@
 # Deployment record
 
-## Current release — 11 December 2026
+## Pending account release — 11 December 2026
+
+`feat/pilot-accounts` adds login-gated pilot pages/APIs, My reports and a protected
+November 2026 research preview. Code is local and uncommitted at this checkpoint.
+The new migration has passed isolated PostgreSQL tests but is not applied to the
+hosted database. Deploy the application before applying the migration; the prior
+application reads observations anonymously. See [feature 013](features/013-pilot-accounts.md).
+Supabase Site URL and the specific production/local callback entries have been
+saved. Email delivery and a real signed-in session still need acceptance testing.
+The current checker defaults to signed-out access tests; the historical 15-check
+run below used the previous public-access contract.
+
+## Previously verified release — 11 December 2026
 
 Production at `https://deformguard.vercel.app` is READY at merge commit
 `2804299c1713cdc2931057d19a341b7c7a2f6977` (PR #8), deployment

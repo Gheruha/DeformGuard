@@ -7,7 +7,7 @@ export type PilotStatus = {
   region: PilotRegion | null;
 };
 
-export type SupabaseConfig = { url?: string; publishableKey?: string };
+export type SupabaseConfig = { url?: string; publishableKey?: string; accessToken?: string };
 
 export function validConfig(url: string, key: string): boolean {
   try {

@@ -37,9 +37,9 @@ select pg_temp.rejects(format('select public.stage_observation_dataset(%L::jsonb
 select pg_temp.rejects($cmd$select public.publish_observation_dataset('test-regional-import','{}')$cmd$);
 
 set local role anon;
-select pg_temp.assert_true((select count(*)=0 from public.observation_datasets),'Anonymous can read staged datasets');
-select pg_temp.assert_true((select count(*)=0 from public.measurement_cells),'Anonymous can read staged cells');
-select pg_temp.assert_true((select count(*)=0 from public.displacement_observations),'Anonymous can read staged observations');
+select pg_temp.rejects('select * from public.observation_datasets');
+select pg_temp.rejects('select * from public.measurement_cells');
+select pg_temp.rejects('select * from public.displacement_observations');
 select pg_temp.assert_true(not has_function_privilege(current_user,'public.stage_observation_dataset(jsonb)','EXECUTE'),'Anonymous can stage imports');
 select pg_temp.assert_true(not has_function_privilege(current_user,'public.publish_observation_dataset(text,jsonb)','EXECUTE'),'Anonymous can publish imports');
 select pg_temp.rejects($cmd$update public.observation_datasets set status='published'$cmd$);
@@ -53,10 +53,22 @@ select public.publish_observation_dataset('test-regional-import','{
  "limitations":"This fixture is not scientific data and must never be published outside this rolled-back test."}'::jsonb
  || jsonb_build_object('content_sha256',(select content_sha256 from public.observation_datasets where id='test-regional-import')));
 set local role anon;
+select pg_temp.rejects('select * from public.observation_datasets');
+select pg_temp.rejects('select * from public.measurement_cells');
+select pg_temp.rejects('select * from public.displacement_observations');
+reset role;
+set local role authenticated;
+set local request.jwt.claims = '{"sub":"33333333-3333-4333-8333-333333333333","is_anonymous":true}';
+select pg_temp.assert_true((select count(*)=0 from public.observation_datasets),'Anonymous auth user can read datasets');
+select pg_temp.assert_true((select count(*)=0 from public.measurement_cells),'Anonymous auth user can read cells');
+select pg_temp.assert_true((select count(*)=0 from public.displacement_observations),'Anonymous auth user can read observations');
+set local request.jwt.claims = '{"sub":"33333333-3333-4333-8333-333333333333"}';
+select pg_temp.assert_true((select count(*)=0 from public.observation_datasets),'Missing anonymous claim did not fail closed');
+set local request.jwt.claims = '{"sub":"33333333-3333-4333-8333-333333333333","is_anonymous":false}';
 select pg_temp.assert_true((select count(*)=1 from public.observation_datasets),'Published dataset not readable');
 select pg_temp.assert_true((select count(*)=1 from public.measurement_cells),'Masked cell leaked');
 select pg_temp.assert_true((select count(*)=3 from public.displacement_observations),'Masked history leaked or dates lost');
-select pg_temp.assert_true((select count(*)=1 from public.displacement_observations where displacement_mm is null),'Public missing value lost');
+select pg_temp.assert_true((select count(*)=1 from public.displacement_observations where displacement_mm is null),'Registered-user missing value lost');
 reset role;
 set local role authenticated;
 select pg_temp.assert_true((select count(*)=3 from public.displacement_observations),'Authenticated policy differs');

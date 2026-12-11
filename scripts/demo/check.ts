@@ -21,7 +21,7 @@ export function demoOrigin(value: string) {
   return url.origin;
 }
 
-/** Read-only public checks. No sign-in, writes, hidden retries, or protection bypass. */
+/** Read-only authenticated release checks. Caller supplies a session-aware fetcher; no writes. */
 export async function checkDemo(value: string, release: DemoRelease, contentHash: string, fetcher: typeof fetch = fetch) {
   const origin = demoOrigin(value), checks: DemoCheck[] = [];
   async function check(name: string, action: () => Promise<string>) {
@@ -41,7 +41,7 @@ export async function checkDemo(value: string, release: DemoRelease, contentHash
     try { result = await fetcher(new URL(path, origin), { cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(15000) }); }
     catch { throw new Error("Network request failed or exceeded 15 seconds."); }
     if (result.status !== 200) {
-      throw new Error(`HTTP ${result.status}. ${[301,302,303,307,308,401,403].includes(result.status) ? "Access or redirect gate; use the public origin or verify the protected preview separately." : "Check the deployment and its data connection."}`);
+      throw new Error(`HTTP ${result.status}. ${[301,302,303,307,308,401,403].includes(result.status) ? "Access or redirect gate; supply a valid session and verify deployment protection separately." : "Check the deployment and its data connection."}`);
     }
     const mime = result.headers.get("content-type") ?? "";
     if (!mime.includes(type === "json" ? "application/json" : "text/html")) throw new Error("Unexpected response type; the application may be behind a sign-in page.");
@@ -52,7 +52,7 @@ export async function checkDemo(value: string, release: DemoRelease, contentHash
   await Promise.all([
     check("Home page", async () => { const html = await (await response("/", "html")).text(); assert.match(html, /DeformGuard/); return "Public home renders."; }),
     check("Archive page", async () => { const html = await (await response("/dashboard", "html")).text(); assert.match(html, /Umka regional archive/); return "Archive route renders."; }),
-    check("Cases page", async () => { const html = await (await response("/investigations", "html")).text(); assert.match(html, /Your investigations/); return "Case workspace shell exists; authenticated behavior requires browser acceptance."; }),
+    check("Cases page", async () => { const html = await (await response("/investigations", "html")).text(); assert.match(html, /My reports/); return "Case workspace shell exists; authenticated behavior requires browser acceptance."; }),
     check("Application health", async () => { const data = await (await response("/api/health", "json")).json(); assert.equal(data.application, "deformguard"); assert.equal(data.status, "ok"); return "Application responds."; }),
     check("Database readiness", async () => { const data = await (await response("/api/readiness", "json")).json(); assert.equal(data.application, "deformguard"); assert.equal(data.catalog, "connected"); assert.equal(data.measurements, "ready"); assert.equal(data.dataset, release.id); assert.equal(data.scope, "regional_historical_archive"); return "Published archive connected."; }),
     check("Reviewed catalog", async () => {
@@ -94,5 +94,5 @@ export async function checkDemo(value: string, release: DemoRelease, contentHash
     })));
   }
   return { origin, dataset: release.id, checkedAt: new Date().toISOString(), passed: checks.every(check => check.status === "pass"), checks,
-    limits: "Public HTTP/data checks only. Browser interaction, authentication, saved-case writes, downloads, email redirects and scientific validity are separate checks." };
+    limits: "Authenticated HTTP/data checks only. Browser interaction, authentication, saved-case writes, downloads, email redirects and scientific validity are separate checks." };
 }

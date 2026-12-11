@@ -1,15 +1,15 @@
+import { validatedSession, unauthorized, observationConfig } from "@/lib/supabase/server";
 import { getPilotStatus } from "@/lib/pilot";
 import { queryObservationCatalog } from "@/lib/observation-query";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  const session = await validatedSession();
+  if (!session) return unauthorized();
   const [pilot, observations] = await Promise.all([
     getPilotStatus(),
-    queryObservationCatalog({
-      url: process.env.NEXT_PUBLIC_SUPABASE_URL,
-      publishableKey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-    }),
+    queryObservationCatalog(observationConfig(session.accessToken)),
   ]);
   return Response.json({
     application: "deformguard",

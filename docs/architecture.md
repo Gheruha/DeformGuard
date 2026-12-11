@@ -37,7 +37,21 @@ endpoint's displacement field, query/date validation, unrestricted development
 CORS, and the debug echo endpoint. Those changes are deferred so the first
 release can focus on the requested website and Supabase connection.
 
-## Current request path
+## Account-enabled pilot (feature 013)
+
+The landing page and region identity are public. The pilot, observations,
+readiness details, research image and private reports require a verified account.
+Next.js verifies cookie sessions through Supabase Auth and forwards the user's
+access token to observation reads. Published-data and mask filters remain in RLS;
+the new migration additionally denies anonymous observation reads. Reports retain
+their existing owner policies and immutable snapshots.
+
+The November 2026 pair is a protected coherence preview, separate from the
+reviewed displacement archive. Raw radar processing remains a batch workflow,
+not a Vercel request. See [feature 013](features/013-pilot-accounts.md) for the
+pending deployment order and the actual verification boundaries.
+
+## Foundation request path (historical record)
 
 ```mermaid
 flowchart LR

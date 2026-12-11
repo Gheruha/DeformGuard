@@ -32,10 +32,10 @@ function connection(config: SupabaseConfig, fetcher: typeof fetch) {
   if (!url && !key) return "not_configured" as const;
   if (!url || !key || !validConfig(url,key)) return "unavailable" as const;
   return createClient<Database>(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
-    global:{fetch:(input,init)=>fetcher(input,{...init,cache:"no-store"})}});
+    global:{headers: config.accessToken ? { Authorization: `Bearer ${config.accessToken}` } : {}, fetch:(input,init)=>fetcher(input,{...init,cache:"no-store"})}});
 }
 
-/** Public reads only: no service key and no local sample fallback. */
+/** RLS-scoped reads: caller forwards a verified user token; no service key or sample fallback. */
 export async function queryObservationCatalog(config: SupabaseConfig, fetcher: typeof fetch = fetch, datasetId?: string): Promise<ObservationCatalog> {
   if (datasetId !== undefined && !datasetPattern.test(datasetId)) return {status:"invalid_request"};
   const client=connection(config,fetcher);

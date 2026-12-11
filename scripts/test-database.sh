@@ -30,7 +30,7 @@ for test_file in supabase/tests/*.sql; do
 done
 node scripts/data/release-test-sql.mjs --retain > "$task_db_dir/release.sql"
 "$PG_BIN/psql" "${psql_args[@]}" -f "$task_db_dir/release.sql" > "$task_db_dir/release.log"
-printf 'Passed real-release import, publication, retries and anonymous counts\n'
+printf 'Passed real-release import, publication, retries and registered-user counts\n'
 # Exercise the exact trigger output through the TypeScript reader and exporters.
 "$PG_BIN/psql" "${psql_args[@]}" -tA > "$task_db_dir/case.json" <<'SQL'
 begin;

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Layers3 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { AccountMenu } from "@/components/account-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader({ dashboard = false }: { dashboard?: boolean }) {
@@ -13,13 +14,13 @@ export function SiteHeader({ dashboard = false }: { dashboard?: boolean }) {
           <span>Deform<span className="text-primary">Guard</span></span>
         </Link>
         <nav aria-label="Main navigation" className="flex items-center gap-1.5 sm:gap-5">
-          <Link href="/investigations" className="nav-link text-xs sm:text-sm">Cases</Link>
           {dashboard ? (
             <Button asChild variant="ghost" className="rounded-full px-3"><Link href="/"><span className="sm:hidden">Overview</span><span className="hidden sm:inline">Project overview</span></Link></Button>
           ) : (
             <Button asChild className="rounded-full px-3 sm:px-5"><Link href="/dashboard"><span className="sm:hidden">Dashboard</span><span className="hidden sm:inline">Open dashboard</span></Link></Button>
           )}
           <ThemeToggle />
+          <AccountMenu />
         </nav>
       </div>
     </header>

@@ -16,7 +16,7 @@ const fixture: typeof fetch = async (input, options) => {
     const cell = release.cells.find(cell => cell.cell_id === url.searchParams.get("cell"));
     return json({ status: "ready", dataset, cell, observations: release.observations.filter(row => row.cell_id === cell?.cell_id).map(({observed_on,displacement_mm}) => ({observed_on,displacement_mm})).sort((a,b) => a.observed_on.localeCompare(b.observed_on)) });
   }
-  return new Response("<title>DeformGuard · Umka regional archive</title><h1>Your investigations</h1>", { headers: { "content-type": "text/html" } });
+  return new Response("<title>DeformGuard · Umka regional archive</title><h1>My reports</h1>", { headers: { "content-type": "text/html" } });
 };
 test("demo check validates every reviewed observation and requires the case route", async () => {
   const good = await checkDemo("https://example.test", release, review.content_sha256, fixture);

@@ -8,6 +8,19 @@ script and release checklist, not evidence that a video or submission is complet
 DeformGuard turns historical regional satellite evidence into a private,
 traceable investigation with a question and a next action.
 
+## Account-enabled release update
+
+When feature 013 is deployed, the pilot requires registration and login. Use
+the user icon → **My reports** to reopen investigations. `demo:check` defaults to
+signed-out access checks; `--authenticated` separately verifies the reviewed
+histories. Complete the feature's migration and email-delivery checks before
+inviting new users. See [feature 013](../features/013-pilot-accounts.md).
+
+An optional research stop at `/dashboard/recent` shows the 8–20 November 2026
+coherence result. Say: “We processed our first recent radar pair. This is a
+research preview; we have not yet validated a 2025–2026 displacement series.”
+Do not replace the historical archive's 2024 end date with the trial date.
+
 ## Before recording
 
 1. Investigation PR #8 is merged as `2804299` and its production build is READY.
@@ -39,7 +52,7 @@ traceable investigation with a question and a next action.
 | 0:55–1:25 | Chart, Table, quality and source | “This exploratory estimate is minus 16.11 millimetres per year along the satellite's line of sight. Negative means away from the satellite. It is not vertical motion or a failure probability. We preserve the dates, gaps, source and processing assumptions.” |
 | 1:25–1:45 | Change period to trailing two years, then return to one year | “When the coverage rule fails, we withhold the trend. Here the longer window contains a 96-day unobserved interval. That does not mean stable ground.” |
 | 1:45–2:20 | Create investigation; title “Umka demo · regional review” | “I save a question and next action together with a copy of the original evidence. The next step is independent local measurement and engineering review before attributing motion to any road.” |
-| 2:20–2:45 | Open case, Needs review, save, return through Cases | “This case is private to the analyst. Its question and status can change; the captured measurements cannot. Reopening retains the same evidence.” |
+| 2:20–2:45 | Open case, Needs review, save, return through My reports | “This case is private to the analyst. Its question and status can change; the captured measurements cannot. Reopening retains the same evidence.” |
 | 2:45–3:00 | Case briefing control and previously checked export | “The briefing carries the saved revision, question, action and source into a review conversation. Our next milestone is validating this workflow with engineers and acquiring finer local observations.” |
 
 Use this question: “Does this regional LOS pattern warrant independent local

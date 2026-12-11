@@ -26,8 +26,11 @@ scientific-model changes into the same review.
 Production `master` includes saved investigations and their timestamp fix at
 merge `2804299`. Demo preparation is committed as `695fbfc` on
 `chore/demo-release`. LiCSAR availability is committed as `c3c2b77`.
-The current branch is `feat/sentinel-raw-update`, based on that commit, with
-suggested commit `feat(data): process the first Umka Sentinel-1 interferogram`.
+The raw Sentinel-1 trial is committed as `9741c85`. The account feature is on
+`feat/pilot-accounts`, based on that commit, with suggested commit
+`feat(auth): protect the pilot and add account reports`. Follow
+[feature 013](docs/features/013-pilot-accounts.md) for its staged deployment and
+account verification; the database restriction follows the web deployment.
 See [the roadmap](docs/roadmap.md) for current status; the earlier implementation
 plan records the research decisions and original sequencing.
 
