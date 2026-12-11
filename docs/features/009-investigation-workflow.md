@@ -1,7 +1,7 @@
 # Saved investigation workflow
 
 Branch: `feat/investigation-workflow`, based on `496e1a2`.
-Suggested commit: `feat(cases): save private investigations with captured evidence`.
+Implementation commit: `f36854c` — `feat(cases): save private investigations with captured evidence`.
 
 ## User workflow
 
@@ -98,9 +98,11 @@ Supabase Authentication → URL Configuration:
 These Auth dashboard settings are not managed by the SQL migrations. Their
 current redirect allowlist and SMTP delivery have not been verified. Public
 Auth settings confirm email enabled, signup enabled and confirmation required.
-No account existed at implementation start. The user must create their account
-and choose their own password; no credentials have been created or requested in
-chat. Default Supabase mail delivery has restrictions/rate limits; configure
+No account existed at implementation start. A follow-up check on 11 December
+confirmed one account with email confirmation complete. The test browser has no
+active session, so authenticated browser acceptance still requires user sign-in.
+No credentials have been created or requested in chat.
+Default Supabase mail delivery has restrictions/rate limits; configure
 custom SMTP before broader public signup. Do not disable confirmation as a fix.
 
 References: [Supabase password authentication](https://supabase.com/docs/guides/auth/passwords),
@@ -146,7 +148,7 @@ Create investigation → in-place sign-in flow. The archive initially timed out,
 then recovered with Refresh connection; real Cell 05 values returned. No browser
 warnings/errors were recorded during those checks.
 
-**Pending authenticated acceptance** after the first account is confirmed:
+**Pending authenticated acceptance** after signing in to the test browser:
 
 1. Sign in, open Cell 05 with trailing year and create a case with a question.
 2. Refresh the case URL, then reopen it from Cases. Expect the same fields,
@@ -164,6 +166,15 @@ warnings/errors were recorded during those checks.
    redirects on the actual deployed origin.
 8. Check the authenticated editor and list in both themes and on mobile.
 
-The application changes are not committed or deployed as part of implementation.
-The database migrations are already hosted. Authenticated browser acceptance and
-preview deployment are separate from the verified local/database checks above.
+## Release status — 11 December 2026
+
+Commit `f36854c447411f09a9def33540c81b9dfc76746d` is pushed on
+`feat/investigation-workflow`. Vercel reports its
+[preview deployment](https://deformguard-2m0okv9nn-gheruhas-projects.vercel.app)
+as **READY** (`dpl_4YNB6KxhK1RSzYRHhxqFRMqQNBiB`). This confirms the hosted
+build succeeded; it does not replace authenticated browser acceptance.
+
+Production at `https://deformguard.vercel.app` still serves commit `6f2811c`
+on `master`, containing regional comparison but not the saved-case feature.
+The investigation migrations are already hosted. Complete the acceptance checks
+above before merging the feature for production release.
